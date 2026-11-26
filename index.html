@@ -1,0 +1,4165 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-crayon="coral">
+<head>
+  <!-- =========================================================================
+       PORTAFOLIO PERSONAL DE STEVEN — "CUADERNO DE CRAYONES"
+       Archivo único autocontenido: HTML5 + CSS3 + JavaScript Vanilla + SVG
+       Sin imágenes externas ni dependencias pesadas.
+       Para personalizar tus datos, baja hasta el bloque PORTFOLIO_DATA en <script>.
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio personal de Steven — Desarrollador Junior apasionado por la Inteligencia Artificial, la programación y sobre todo el Diseño UI/UX artesanal." />
+  <meta name="theme-color" content="#faf5e8" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 31 L14 14 L26 26 L9 32 Z' fill='%23e04f3e' stroke='%23231f20' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M14 14 L25 5 C27 3.5 30 4 32 6 L34 8 C36 10 36 13 34 15 L26 26 Z' fill='%23fef3c7' stroke='%23231f20' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M18 11 L29 22' stroke='%23e04f3e' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Steven — Diseñador & Desarrollador Junior · Cuaderno de Crayones</title>
+
+  <!-- Tipografías estilo crayón y manuscritas desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN SYSTEM & TOKENS DE TEMA (CLARO POR DEFECTO / OSCURO CARTULINA)
+       ========================================================================= */
+    :root,
+    [data-theme="light"] {
+      /* Papel y superficies */
+      --paper-bg: #faf5e8;
+      --paper-card: #fffdf7;
+      --paper-elevated: #fffaf0;
+      --paper-note: #fef3c7;
+      --paper-note-alt: #e6f4ee;
+      --paper-note-blue: #e8f2fc;
+
+      /* Tintas de crayón (alto contraste >= 7:1) */
+      --ink-primary: #231f20;
+      --ink-secondary: #534c46;
+      --ink-muted: #726961;
+      --ink-border: rgba(35, 31, 32, 0.86);
+      --ink-subtle: rgba(35, 31, 32, 0.16);
+
+      /* Caja de crayones (Tema Claro) */
+      --crayon-coral: #e04f3e;
+      --crayon-coral-text: #bd3526;
+      --crayon-blue: #2b6cb0;
+      --crayon-blue-text: #1f558f;
+      --crayon-yellow: #f4b942;
+      --crayon-yellow-soft: rgba(244, 185, 66, 0.42);
+      --crayon-green: #2c8a66;
+      --crayon-green-text: #1f6b4e;
+      --crayon-orange: #df722c;
+
+      /* Color de crayón activo (modificable desde la Caja de Crayones) */
+      --accent: var(--crayon-coral);
+      --accent-text: var(--crayon-coral-text);
+      --accent-soft: rgba(224, 79, 62, 0.18);
+
+      /* Detalles artesanales */
+      --tape-bg: rgba(246, 219, 134, 0.56);
+      --tape-edge: rgba(205, 173, 86, 0.35);
+      --shadow-hard: 4px 5px 0 rgba(35, 31, 32, 0.18);
+      --shadow-lift: 7px 9px 0 rgba(35, 31, 32, 0.22);
+      --paper-fold-light: rgba(255, 255, 255, 0.6);
+      --paper-fold-dark: rgba(120, 98, 70, 0.12);
+      --header-bg: rgba(250, 245, 232, 0.88);
+      --modal-backdrop: rgba(35, 31, 32, 0.56);
+
+      /* Textura de papel arrugado SVG de respaldo inmediato (antes de canvas procedural) */
+      --paper-texture-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='5' seed='7' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffaf0' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    /* Modo Oscuro: Cartulina negra artística + crayones pastel cálidos (SIN morado neón) */
+    [data-theme="dark"] {
+      --paper-bg: #1c1a18;
+      --paper-card: #262320;
+      --paper-elevated: #2e2a26;
+      --paper-note: #332d22;
+      --paper-note-alt: #21302a;
+      --paper-note-blue: #222c36;
+
+      --ink-primary: #f4efe6;
+      --ink-secondary: #cbc2b7;
+      --ink-muted: #a69d92;
+      --ink-border: rgba(244, 239, 230, 0.84);
+      --ink-subtle: rgba(244, 239, 230, 0.16);
+
+      --crayon-coral: #ff7b6b;
+      --crayon-coral-text: #ff9486;
+      --crayon-blue: #6ec6ff;
+      --crayon-blue-text: #8bd2ff;
+      --crayon-yellow: #ffd166;
+      --crayon-yellow-soft: rgba(255, 209, 102, 0.25);
+      --crayon-green: #5ce1b8;
+      --crayon-green-text: #7beac8;
+      --crayon-orange: #ffa35c;
+
+      --accent: var(--crayon-coral);
+      --accent-text: var(--crayon-coral-text);
+      --accent-soft: rgba(255, 123, 107, 0.2);
+
+      --tape-bg: rgba(255, 214, 112, 0.24);
+      --tape-edge: rgba(255, 214, 112, 0.34);
+      --shadow-hard: 4px 5px 0 rgba(0, 0, 0, 0.5);
+      --shadow-lift: 7px 9px 0 rgba(0, 0, 0, 0.62);
+      --paper-fold-light: rgba(255, 245, 230, 0.06);
+      --paper-fold-dark: rgba(0, 0, 0, 0.42);
+      --header-bg: rgba(28, 26, 24, 0.9);
+      --modal-backdrop: rgba(8, 7, 6, 0.76);
+
+      --paper-texture-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='5' seed='7' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%2345403a' surfaceScale='2.4'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.34'/%3E%3C/svg%3E");
+    }
+
+    /* Variaciones de crayón activo desde la Caja de Crayones */
+    [data-crayon="coral"] {
+      --accent: var(--crayon-coral);
+      --accent-text: var(--crayon-coral-text);
+      --accent-soft: color-mix(in srgb, var(--crayon-coral) 20%, transparent);
+    }
+    [data-crayon="blue"] {
+      --accent: var(--crayon-blue);
+      --accent-text: var(--crayon-blue-text);
+      --accent-soft: color-mix(in srgb, var(--crayon-blue) 20%, transparent);
+    }
+    [data-crayon="green"] {
+      --accent: var(--crayon-green);
+      --accent-text: var(--crayon-green-text);
+      --accent-soft: color-mix(in srgb, var(--crayon-green) 20%, transparent);
+    }
+    [data-crayon="orange"] {
+      --accent: var(--crayon-orange);
+      --accent-text: var(--crayon-orange);
+      --accent-soft: color-mix(in srgb, var(--crayon-orange) 22%, transparent);
+    }
+
+    /* Tipografía y radios irregulares dibujados a mano */
+    :root {
+      --font-display: 'Caveat Brush', 'Marker Felt', 'Comic Sans MS', cursive;
+      --font-hand: 'Gochi Hand', 'Bradley Hand', 'Segoe Print', cursive;
+      --font-body: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+
+      --wobble-1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      --wobble-2: 18px 240px 20px 215px / 220px 18px 235px 18px;
+      --wobble-3: 165px 22px 190px 18px / 20px 175px 22px 185px;
+      --wobble-pill: 225px 28px 205px 32px / 28px 195px 30px 215px;
+
+      --container-max: 1120px;
+      --nav-height: 76px;
+      --ease-sketch: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       2. RESET Y BASE DE PAPEL ARRUGADO
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      font-size: 16px;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
+      line-height: 1.62;
+      letter-spacing: 0.015em;
+      color: var(--ink-primary);
+      background-color: var(--paper-bg);
+      overflow-x: clip;
+      transition: background-color 0.45s var(--ease-sketch), color 0.35s ease;
+    }
+
+    /* Capa fija de papel arrugado procedural (60fps, sin repintado en scroll) */
+    .paper-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(ellipse at 14% 12%, var(--paper-fold-light) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 24%, var(--paper-fold-dark) 0%, transparent 45%),
+        radial-gradient(ellipse at 32% 76%, var(--paper-fold-dark) 0%, transparent 50%),
+        radial-gradient(ellipse at 78% 84%, var(--paper-fold-light) 0%, transparent 42%),
+        var(--paper-texture-url);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 640px 640px;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      transition: background-color 0.45s ease;
+    }
+
+    /* Capa de pliegues suaves con parallax ligero */
+    .paper-creases {
+      position: fixed;
+      inset: -12vh -6vw;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.46;
+      will-change: transform;
+    }
+
+    [data-theme="dark"] .paper-creases {
+      opacity: 0.32;
+    }
+
+    /* Hilo narrativo de crayón que recorre la página al hacer scroll */
+    .scroll-thread-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .scroll-thread-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Lienzo interactivo del "Modo Garabato" */
+    #doodle-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 45;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    body.drawing-mode #doodle-canvas {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Definiciones SVG ocultas (no display:none para que funcionen los filtros) */
+    .svg-defs-hidden {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Accesibilidad: foco estilo crayón */
+    :focus-visible {
+      outline: 3px dashed var(--accent);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      background: var(--paper-card);
+      color: var(--ink-primary);
+      padding: 10px 18px;
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-1);
+      text-decoration: none;
+      font-family: var(--font-hand);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* =========================================================================
+       3. UTILIDADES TIPOGRÁFICAS Y COMPONENTES ARTESANALES REUTILIZABLES
+       ========================================================================= */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(18px, 4vw, 36px);
+    }
+
+    section {
+      position: relative;
+      padding-block: clamp(64px, 9vw, 112px);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      color: var(--ink-primary);
+      letter-spacing: 0.015em;
+    }
+
+    h1 {
+      font-size: clamp(2.55rem, 1.9rem + 3.2vw, 4.35rem);
+      line-height: 1.08;
+    }
+
+    h2 {
+      font-size: clamp(2.05rem, 1.55rem + 2.1vw, 3.15rem);
+      line-height: 1.14;
+    }
+
+    h3 {
+      font-size: clamp(1.45rem, 1.25rem + 0.7vw, 1.88rem);
+      line-height: 1.2;
+    }
+
+    p {
+      color: var(--ink-secondary);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hand-note {
+      font-family: var(--font-hand);
+      font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.12rem);
+      color: var(--accent-text);
+      letter-spacing: 0.01em;
+    }
+
+    /* Encabezado de sección con subrayado de crayón auto-dibujable */
+    .section-header {
+      margin-bottom: clamp(32px, 5vw, 54px);
+      max-width: 660px;
+    }
+
+    .section-kicker {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-hand);
+      font-size: 1.08rem;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+      transform: rotate(-1.5deg);
+    }
+
+    .section-title-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .title-underline {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      height: 18px;
+      margin-top: -2px;
+      overflow: visible;
+    }
+
+    .section-subtitle {
+      margin-top: 12px;
+      font-size: clamp(1.12rem, 1.05rem + 0.3vw, 1.28rem);
+      color: var(--ink-secondary);
+    }
+
+    /* Tarjeta estilo hoja / recorte dibujado a mano */
+    .sketch-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-hard);
+      transition: transform 0.28s var(--ease-sketch), box-shadow 0.28s var(--ease-sketch), background-color 0.35s ease;
+    }
+
+    /* Segundo borde imperfecto sutil (doble trazo de crayón) */
+    .sketch-card::after {
+      content: "";
+      position: absolute;
+      inset: 3px -3px -3px 3px;
+      border: 1.5px solid var(--ink-subtle);
+      border-radius: var(--wobble-2);
+      pointer-events: none;
+    }
+
+    /* Cinta adhesiva decorativa (Washi Tape SVG) */
+    .washi-tape {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 104px;
+      height: 28px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: var(--tape-bg);
+      border-left: 2px dotted var(--tape-edge);
+      border-right: 2px dotted var(--tape-edge);
+      clip-path: polygon(3% 0%, 97% 4%, 100% 25%, 96% 52%, 100% 80%, 95% 100%, 4% 96%, 0% 72%, 4% 44%, 0% 18%);
+      pointer-events: none;
+      transition: transform 0.3s var(--ease-sketch);
+      z-index: 3;
+    }
+
+    /* Botones estilo crayón con microinteracción física */
+    .crayon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 11px 24px;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-pill);
+      background: var(--paper-card);
+      color: var(--ink-primary);
+      box-shadow: 4px 4px 0 var(--ink-border);
+      transition: transform 0.2s var(--ease-sketch), box-shadow 0.2s var(--ease-sketch), background-color 0.25s ease, color 0.25s ease;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .crayon-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--accent-soft);
+      transform: scaleX(0) rotate(-1deg);
+      transform-origin: left center;
+      transition: transform 0.32s var(--ease-sketch);
+      z-index: -1;
+    }
+
+    .crayon-btn:hover {
+      transform: translate(-2px, -3px) rotate(-1deg);
+      box-shadow: 6px 7px 0 var(--ink-border);
+    }
+
+    .crayon-btn:hover::before {
+      transform: scaleX(1.04) rotate(0deg);
+    }
+
+    .crayon-btn:active {
+      transform: translate(2px, 2px) rotate(0.5deg);
+      box-shadow: 1px 1px 0 var(--ink-border);
+    }
+
+    .crayon-btn--primary {
+      background: var(--accent);
+      color: #fffdf7;
+      border-color: var(--ink-border);
+    }
+
+    [data-theme="dark"] .crayon-btn--primary {
+      color: #1c1a18;
+    }
+
+    .crayon-btn--primary::before {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    [data-theme="dark"] .crayon-btn--primary::before {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .crayon-btn--sm {
+      min-height: 40px;
+      padding: 7px 16px;
+      font-size: 1.05rem;
+      box-shadow: 3px 3px 0 var(--ink-border);
+    }
+
+    .crayon-btn--sm:hover {
+      box-shadow: 4px 5px 0 var(--ink-border);
+    }
+
+    /* Resaltador amarillo crayón detrás de frases clave */
+    .crayon-highlight {
+      position: relative;
+      display: inline;
+      padding: 0 5px;
+      background-image: linear-gradient(104deg, transparent 1%, var(--crayon-yellow-soft) 5%, var(--crayon-yellow-soft) 94%, transparent 99%);
+      border-radius: 6px 10px 4px 9px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* =========================================================================
+       4. NAVEGACIÓN PRINCIPAL (HEADER DE LIBRETA)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-height);
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px dashed var(--ink-subtle);
+      transition: background-color 0.35s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.is-scrolled {
+      box-shadow: 0 6px 18px rgba(35, 31, 32, 0.08);
+    }
+
+    [data-theme="dark"] .site-header.is-scrolled {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--ink-primary);
+      transition: transform 0.25s var(--ease-sketch);
+    }
+
+    .brand:hover {
+      transform: rotate(-2deg) scale(1.03);
+    }
+
+    .brand-dot {
+      color: var(--accent);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: color 0.2s ease, transform 0.2s var(--ease-sketch);
+    }
+
+    .nav-link:hover {
+      color: var(--accent-text);
+      transform: translateY(-2px);
+    }
+
+    .nav-link .nav-underline {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 2px;
+      height: 8px;
+      width: calc(100% - 20px);
+      overflow: visible;
+    }
+
+    .nav-link .nav-underline path {
+      stroke: var(--accent);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      transition: stroke-dashoffset 0.35s var(--ease-sketch);
+    }
+
+    .nav-link:hover .nav-underline path,
+    .nav-link.is-active .nav-underline path {
+      stroke-dashoffset: 0;
+    }
+
+    .nav-link.is-active {
+      color: var(--accent-text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Botón Sol / Luna de crayón */
+    .icon-sketch-btn {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-card);
+      color: var(--ink-primary);
+      border: 2.2px solid var(--ink-border);
+      border-radius: 53% 47% 48% 52% / 47% 53% 47% 53%;
+      box-shadow: 2.5px 3px 0 var(--ink-border);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-sketch), box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .icon-sketch-btn:hover {
+      transform: translate(-1px, -2px) rotate(-6deg);
+      box-shadow: 4px 5px 0 var(--ink-border);
+    }
+
+    .icon-sketch-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink-border);
+    }
+
+    .theme-icon-sun,
+    .theme-icon-moon {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      transition: transform 0.45s var(--ease-sketch), opacity 0.35s ease;
+    }
+
+    [data-theme="light"] .theme-icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+    [data-theme="light"] .theme-icon-moon {
+      opacity: 0;
+      transform: rotate(-75deg) scale(0.4);
+    }
+    [data-theme="dark"] .theme-icon-sun {
+      opacity: 0;
+      transform: rotate(75deg) scale(0.4);
+    }
+    [data-theme="dark"] .theme-icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    /* Menú móvil hamburguesa dibujado a mano */
+    .menu-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+    }
+
+    /* =========================================================================
+       5. SECCIÓN INICIO (HERO CON ILUSTRACIÓN MULTICAPA PARALLAX)
+       ========================================================================= */
+    .hero {
+      padding-top: clamp(36px, 6vw, 68px);
+      padding-bottom: clamp(56px, 8vw, 96px);
+      min-height: calc(100svh - var(--nav-height));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 64px);
+    }
+
+    .hero-doodle-greeting {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-family: var(--font-hand);
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.38rem);
+      color: var(--accent-text);
+      transform: rotate(-2.5deg);
+    }
+
+    .hero-doodle-greeting svg {
+      width: 34px;
+      height: 28px;
+      transform: translateY(6px);
+    }
+
+    .hero-title {
+      margin-bottom: 18px;
+    }
+
+    /* Palabra "diseño" rodeada a mano con óvalo de crayón */
+    .circled-word {
+      position: relative;
+      display: inline-block;
+      padding-inline: 6px;
+      color: var(--accent-text);
+    }
+
+    .circled-word svg {
+      position: absolute;
+      left: -10px;
+      top: -8px;
+      width: calc(100% + 20px);
+      height: calc(100% + 16px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* Palabra subrayada con doble trazo crayón */
+    .underlined-word {
+      position: relative;
+      display: inline-block;
+    }
+
+    .underlined-word svg {
+      position: absolute;
+      left: -2px;
+      bottom: -8px;
+      width: calc(100% + 4px);
+      height: 14px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.18rem, 1.1rem + 0.35vw, 1.38rem);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .hero-margin-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-hand);
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-margin-note svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Contenedor de ilustración Hero con parallax */
+    .hero-art-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 510px;
+      margin-inline: auto;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(5px 8px 0 rgba(35, 31, 32, 0.12));
+    }
+
+    [data-theme="dark"] .hero-illustration {
+      filter: drop-shadow(5px 8px 0 rgba(0, 0, 0, 0.45));
+    }
+
+    .hero-illustration .parallax-layer {
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+
+    /* Micro-vibración artesanal ("line boil") al pasar cursor por ilustraciones */
+    @keyframes sketchBoil {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      33% { transform: rotate(0.45deg) translate(0.5px, -0.5px); }
+      66% { transform: rotate(-0.45deg) translate(-0.5px, 0.5px); }
+    }
+
+    .hero-art-wrap:hover .boil-on-hover {
+      animation: sketchBoil 0.36s steps(3) infinite;
+    }
+
+    .hero-scroll-cue {
+      margin-top: clamp(24px, 4vw, 44px);
+      display: flex;
+      justify-content: center;
+    }
+
+    .scroll-cue-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      color: var(--ink-muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .scroll-cue-link:hover {
+      color: var(--accent-text);
+      transform: translateY(3px);
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    .scroll-cue-link svg {
+      width: 28px;
+      height: 36px;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    /* =========================================================================
+       6. SECCIÓN SOBRE MÍ (CUADERNO PERSONAL + POLAROID CON CINTA ADHESIVA)
+       ========================================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(32px, 5vw, 60px);
+      align-items: start;
+    }
+
+    .polaroid-frame {
+      position: relative;
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-2);
+      padding: 18px 18px 26px;
+      box-shadow: var(--shadow-hard);
+      transform: rotate(-2.2deg);
+      max-width: 380px;
+      margin-inline: auto;
+      transition: transform 0.35s var(--ease-sketch), box-shadow 0.35s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .polaroid-frame:hover .washi-tape {
+      transform: translateX(-50%) rotate(1deg) translateY(-2px);
+    }
+
+    .polaroid-art {
+      background: var(--paper-note);
+      border: 2px solid var(--ink-border);
+      border-radius: 10px 14px 12px 9px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      text-align: center;
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-primary);
+    }
+
+    .polaroid-subcaption {
+      text-align: center;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .about-story p + p {
+      margin-top: 14px;
+    }
+
+    .about-quote {
+      position: relative;
+      margin-block: 24px;
+      padding: 16px 20px 16px 24px;
+      background: var(--paper-note);
+      border-left: 5px solid var(--accent);
+      border-radius: 4px 16px 14px 6px;
+      font-family: var(--font-hand);
+      font-size: clamp(1.16rem, 1.08rem + 0.3vw, 1.32rem);
+      color: var(--ink-primary);
+      transform: rotate(0.6deg);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .pillar-note {
+      position: relative;
+      padding: 20px 18px;
+      border: 2.2px solid var(--ink-border);
+      border-radius: var(--wobble-3);
+      background: var(--paper-card);
+      box-shadow: 3px 4px 0 var(--ink-border);
+      transition: transform 0.25s var(--ease-sketch), box-shadow 0.25s ease;
+    }
+
+    .pillar-note:nth-child(1) { background: var(--paper-note); transform: rotate(-1.2deg); }
+    .pillar-note:nth-child(2) { background: var(--paper-note-blue); transform: rotate(1deg); }
+    .pillar-note:nth-child(3) { background: var(--paper-note-alt); transform: rotate(-0.8deg); }
+
+    .pillar-note:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow: 5px 7px 0 var(--ink-border);
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-note h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-note p {
+      font-size: 1rem;
+      line-height: 1.48;
+    }
+
+    /* =========================================================================
+       7. SECCIÓN PROYECTOS (FILTROS + TARJETAS ILUSTRADAS + MODAL DE BOCETO)
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      position: relative;
+      min-height: 44px;
+      padding: 8px 18px;
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      color: var(--ink-primary);
+      background: var(--paper-card);
+      border: 2px solid var(--ink-border);
+      border-radius: var(--wobble-pill);
+      box-shadow: 2.5px 3px 0 var(--ink-border);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-sketch), background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px) rotate(-1deg);
+      background: var(--accent-soft);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      color: #fffdf7;
+      transform: rotate(-1.5deg);
+      box-shadow: 3.5px 4px 0 var(--ink-border);
+    }
+
+    [data-theme="dark"] .filter-btn.is-active {
+      color: #1c1a18;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 3.5vw, 36px);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-hard);
+      position: relative;
+      transition: transform 0.3s var(--ease-sketch), box-shadow 0.3s var(--ease-sketch), opacity 0.3s ease;
+    }
+
+    .project-card:nth-child(even) {
+      border-radius: var(--wobble-2);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px) rotate(-0.6deg);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .project-card:hover .washi-tape {
+      transform: translateX(-50%) rotate(2deg) translateY(-3px);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border: 2px solid var(--ink-border);
+      border-radius: 12px 16px 10px 15px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: var(--paper-elevated);
+    }
+
+    .project-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.4s var(--ease-sketch);
+    }
+
+    .project-card:hover .project-thumb svg {
+      transform: scale(1.04) rotate(-0.8deg);
+    }
+
+    .project-category-stamp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 10px;
+      font-family: var(--font-hand);
+      font-size: 0.9rem;
+      background: var(--paper-card);
+      color: var(--ink-primary);
+      border: 2px solid var(--ink-border);
+      border-radius: var(--wobble-pill);
+      transform: rotate(3deg);
+      box-shadow: 2px 2px 0 var(--ink-border);
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .project-tag {
+      font-family: var(--font-hand);
+      font-size: 0.94rem;
+      padding: 2px 10px;
+      background: var(--paper-note);
+      color: var(--ink-primary);
+      border: 1.6px dashed var(--ink-border);
+      border-radius: 10px 14px 9px 12px;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--ink-subtle);
+    }
+
+    .project-link-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 10px;
+      font-family: var(--font-hand);
+      font-size: 1.04rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-link-text:hover {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       8. SECCIÓN HABILIDADES (TRAZOS DE CRAYÓN + PROCESO EN 4 GARABATOS)
+       ========================================================================= */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .skill-group {
+      padding: 24px 22px;
+    }
+
+    /* Destacar Diseño como pasión principal */
+    .skill-group--featured {
+      background: var(--paper-note);
+      transform: rotate(-0.8deg);
+    }
+
+    .skill-group-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--ink-subtle);
+    }
+
+    .skill-group-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .skill-group-badge {
+      display: inline-block;
+      margin-top: 2px;
+      font-family: var(--font-hand);
+      font-size: 0.94rem;
+      color: var(--accent-text);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .skill-item {
+      position: relative;
+      cursor: pointer;
+      padding: 6px 8px;
+      margin: -6px -8px;
+      border-radius: 10px;
+      transition: background-color 0.22s ease;
+    }
+
+    .skill-item:hover,
+    .skill-item.is-note-open {
+      background: var(--accent-soft);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .skill-name {
+      font-family: var(--font-hand);
+      font-size: 1.12rem;
+      color: var(--ink-primary);
+    }
+
+    .skill-level-label {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Trazo de crayón SVG auto-dibujable */
+    .skill-crayon-bar {
+      display: block;
+      width: 100%;
+      height: 22px;
+      overflow: visible;
+    }
+
+    .skill-crayon-bar .bar-track {
+      stroke: var(--ink-subtle);
+      stroke-width: 10;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .skill-crayon-bar .bar-fill {
+      stroke-width: 11;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .skill-margin-tip {
+      margin-top: 6px;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.28s ease;
+    }
+
+    .skill-item:hover .skill-margin-tip,
+    .skill-item:focus-within .skill-margin-tip,
+    .skill-item.is-note-open .skill-margin-tip {
+      max-height: 90px;
+      opacity: 1;
+    }
+
+    /* Bloque: Mi proceso creativo en 4 garabatos */
+    .process-box {
+      margin-top: clamp(44px, 6vw, 68px);
+      padding: clamp(24px, 4vw, 36px);
+      background: var(--paper-card);
+      border: 2.5px dashed var(--ink-border);
+      border-radius: var(--wobble-2);
+    }
+
+    .process-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      position: relative;
+    }
+
+    .process-step {
+      position: relative;
+      text-align: center;
+      padding: 12px 10px;
+    }
+
+    .process-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      background: var(--paper-note);
+      border: 2px solid var(--ink-border);
+      border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%;
+      margin-bottom: 10px;
+    }
+
+    .process-step-svg {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      display: block;
+      transition: transform 0.28s var(--ease-sketch);
+    }
+
+    .process-step:hover .process-step-svg {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    .process-step h3 {
+      font-size: 1.32rem;
+      margin-bottom: 4px;
+    }
+
+    .process-step p {
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+
+    .process-arrow {
+      position: absolute;
+      top: 44px;
+      right: -24px;
+      width: 40px;
+      height: 26px;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       9. SECCIÓN CONTACTO (POSTAL ARRANCADA DE LIBRETA + AVIÓN DE PAPEL)
+       ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(28px, 4.5vw, 48px);
+      align-items: start;
+    }
+
+    .postcard {
+      position: relative;
+      padding: clamp(24px, 4vw, 38px);
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+    }
+
+    .postcard-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--ink-subtle);
+    }
+
+    .postage-stamp {
+      width: 78px;
+      height: 88px;
+      flex-shrink: 0;
+      transform: rotate(4deg);
+      transition: transform 0.3s var(--ease-sketch);
+    }
+
+    .postcard:hover .postage-stamp {
+      transform: rotate(-1deg) scale(1.04);
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-hand);
+      font-size: 1.12rem;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .sketch-input,
+    .sketch-textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1.12rem;
+      color: var(--ink-primary);
+      background: var(--paper-elevated);
+      border: 2px solid var(--ink-border);
+      border-radius: 12px 18px 14px 16px;
+      padding: 12px 15px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sketch-textarea {
+      min-height: 126px;
+      resize: vertical;
+      line-height: 1.6;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 30px,
+        var(--ink-subtle) 30px,
+        var(--ink-subtle) 31px
+      );
+      background-position-y: 12px;
+    }
+
+    .sketch-input:focus,
+    .sketch-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+
+    .field-error {
+      display: block;
+      min-height: 20px;
+      margin-top: 4px;
+      font-family: var(--font-hand);
+      font-size: 0.94rem;
+      color: var(--crayon-coral-text);
+    }
+
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    /* Animación del avión de papel al enviar */
+    .plane-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .paper-plane-svg {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      width: 68px;
+      height: 52px;
+      opacity: 0;
+    }
+
+    @keyframes flyAway {
+      0% { opacity: 0; transform: translate(0, 0) rotate(-8deg) scale(0.7); }
+      14% { opacity: 1; transform: translate(40px, -45px) rotate(-18deg) scale(1); }
+      55% { opacity: 1; transform: translate(230px, -170px) rotate(-25deg) scale(1.06); }
+      100% { opacity: 0; transform: translate(520px, -310px) rotate(-32deg) scale(0.75); }
+    }
+
+    .paper-plane-svg.is-flying {
+      animation: flyAway 1.45s var(--ease-sketch) forwards;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--wobble-3);
+      border: 2px solid var(--crayon-green);
+      background: var(--paper-note-alt);
+      color: var(--ink-primary);
+      font-family: var(--font-hand);
+      font-size: 1.06rem;
+      display: none;
+    }
+
+    .form-status.is-visible {
+      display: block;
+      animation: popIn 0.38s var(--ease-sketch);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Tarjeta lateral de redes y copiar email */
+    .contact-side {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .contact-note-card {
+      padding: 24px;
+      background: var(--paper-note);
+      transform: rotate(1.1deg);
+    }
+
+    .email-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--paper-card);
+      border: 2px dashed var(--ink-border);
+      border-radius: 12px 16px 12px 14px;
+    }
+
+    .email-address {
+      font-family: var(--font-hand);
+      font-size: 1.14rem;
+      color: var(--ink-primary);
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 14px;
+      text-decoration: none;
+      background: var(--paper-card);
+      border: 2px solid var(--ink-border);
+      border-radius: var(--wobble-3);
+      box-shadow: 3px 3px 0 var(--ink-border);
+      font-family: var(--font-hand);
+      font-size: 1.06rem;
+      transition: transform 0.22s var(--ease-sketch), box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    .social-link:hover {
+      transform: translate(-2px, -3px) rotate(-1.5deg);
+      box-shadow: 5px 6px 0 var(--ink-border);
+      background: var(--accent-soft);
+    }
+
+    .social-link svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Confeti de garabatos al copiar correo */
+    .doodle-confetti {
+      position: fixed;
+      pointer-events: none;
+      z-index: 150;
+      width: 20px;
+      height: 20px;
+      animation: confettiBurst 0.9s var(--ease-sketch) forwards;
+    }
+
+    @keyframes confettiBurst {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); }
+    }
+
+    /* =========================================================================
+       10. FOOTER CON FIRMA MANUSCRITA AUTO-DIBUJABLE
+       ========================================================================= */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      padding: 44px 0 64px;
+      border-top: 2.5px dashed var(--ink-subtle);
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .signature-svg {
+      width: 210px;
+      height: 62px;
+      overflow: visible;
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+      border: 2px solid var(--ink-border);
+      border-radius: var(--wobble-pill);
+      background: var(--paper-card);
+      box-shadow: 2.5px 3px 0 var(--ink-border);
+      transition: transform 0.25s var(--ease-sketch);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px) rotate(2deg);
+    }
+
+    /* =========================================================================
+       11. MODAL "VER BOCETO / PROCESO DE DISEÑO"
+       ========================================================================= */
+    .sketch-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .sketch-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sketch-modal-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--paper-card);
+      border: 2.8px solid var(--ink-border);
+      border-radius: var(--wobble-2);
+      padding: clamp(22px, 4vw, 34px);
+      box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.28);
+      transform: translateY(18px) rotate(-1deg) scale(0.96);
+      transition: transform 0.34s var(--ease-sketch);
+    }
+
+    .sketch-modal.is-open .sketch-modal-sheet {
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-note);
+      color: var(--ink-primary);
+      border: 2.2px solid var(--ink-border);
+      border-radius: 50% 46% 52% 48%;
+      cursor: pointer;
+      box-shadow: 2px 3px 0 var(--ink-border);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      transform: rotate(10deg) scale(1.06);
+    }
+
+    .modal-wireframe-box {
+      margin: 18px 0 20px;
+      padding: 14px;
+      background: var(--paper-elevated);
+      border: 2px dashed var(--ink-border);
+      border-radius: 14px 10px 16px 12px;
+    }
+
+    .modal-wireframe-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 230px;
+      display: block;
+    }
+
+    .modal-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-note-box {
+      padding: 14px 16px;
+      background: var(--paper-note);
+      border: 2px solid var(--ink-border);
+      border-radius: 12px 16px 10px 14px;
+    }
+
+    .modal-note-box:nth-child(2) {
+      background: var(--paper-note-alt);
+    }
+
+    .modal-note-box h4 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-note-box p {
+      font-size: 1rem;
+      line-height: 1.48;
+    }
+
+    /* =========================================================================
+       12. SORPRESA INTERACTIVA: ESTUCHE DE CRAYONES + MODO GARABATO
+       ========================================================================= */
+    .crayon-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .crayon-panel {
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-1);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-lift);
+      width: min(300px, calc(100vw - 36px));
+      transform-origin: bottom right;
+      transform: translateY(12px) scale(0.9);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.28s var(--ease-sketch), opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .crayon-dock.is-open .crayon-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .crayon-panel-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      margin-bottom: 4px;
+    }
+
+    .crayon-panel-sub {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .crayon-swatches {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .crayon-pick {
+      flex: 1;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 4px 2px;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-sketch), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .crayon-pick:hover {
+      transform: translateY(-4px);
+      background: var(--paper-elevated);
+    }
+
+    .crayon-pick.is-selected {
+      border-color: var(--ink-border);
+      background: var(--paper-note);
+      transform: translateY(-4px);
+    }
+
+    .crayon-pick svg {
+      width: 28px;
+      height: 48px;
+    }
+
+    .crayon-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .crayon-tool-btn {
+      flex: 1;
+      min-height: 40px;
+      padding: 6px 10px;
+      font-family: var(--font-hand);
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+      background: var(--paper-elevated);
+      border: 2px solid var(--ink-border);
+      border-radius: 12px 15px 11px 14px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .crayon-tool-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-soft);
+    }
+
+    .crayon-tool-btn.is-active {
+      background: var(--accent);
+      color: #fffdf7;
+    }
+
+    [data-theme="dark"] .crayon-tool-btn.is-active {
+      color: #1c1a18;
+    }
+
+    .crayon-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 8px 16px;
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      background: var(--paper-note);
+      color: var(--ink-primary);
+      border: 2.5px solid var(--ink-border);
+      border-radius: var(--wobble-pill);
+      box-shadow: 4px 5px 0 var(--ink-border);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-sketch), box-shadow 0.25s ease;
+    }
+
+    .crayon-fab:hover {
+      transform: translate(-2px, -3px) rotate(-2deg);
+      box-shadow: 6px 7px 0 var(--ink-border);
+    }
+
+    .crayon-fab svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Aviso discreto cuando el Modo Garabato está activo */
+    .drawing-banner {
+      position: fixed;
+      top: calc(var(--nav-height) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--paper-note);
+      color: var(--ink-primary);
+      border: 2.2px solid var(--ink-border);
+      border-radius: var(--wobble-pill);
+      box-shadow: var(--shadow-hard);
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-sketch), visibility 0.25s ease;
+    }
+
+    body.drawing-mode .drawing-banner {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       13. ANIMACIONES DE ENTRADA (REVEAL & TRAZOS AUTO-DIBUJABLES)
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) rotate(0.6deg);
+      transition: opacity 0.65s var(--ease-sketch), transform 0.65s var(--ease-sketch);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.reveal--left {
+      transform: translateX(-26px) rotate(-1deg);
+    }
+
+    .reveal.reveal--right {
+      transform: translateX(26px) rotate(1deg);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+
+    /* Trazos SVG que se dibujan solos al aparecer */
+    [data-draw] {
+      transition: stroke-dashoffset var(--draw-duration, 1.15s) var(--ease-sketch);
+      transition-delay: var(--draw-delay, 0.12s);
+    }
+
+    /* Garabatos flotantes en márgenes con parallax */
+    .margin-doodle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+      will-change: transform;
+    }
+
+    /* =========================================================================
+       14. DISEÑO RESPONSIVE (TABLET Y CELULAR — PERFECTO DESDE 360PX)
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art-wrap {
+        max-width: 430px;
+      }
+
+      .skills-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-group--featured {
+        transform: none;
+      }
+
+      .process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-arrow {
+        display: none;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .mobile-drawer {
+        display: block;
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        z-index: 58;
+        background: var(--paper-card);
+        border-bottom: 2.5px solid var(--ink-border);
+        box-shadow: 0 12px 24px rgba(35, 31, 32, 0.16);
+        padding: 18px 24px 24px;
+        transform: translateY(-115%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.34s var(--ease-sketch), opacity 0.25s ease, visibility 0.25s ease;
+      }
+
+      .mobile-drawer.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        padding: 10px 14px;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        text-decoration: none;
+        color: var(--ink-primary);
+        border-radius: 12px;
+        border: 2px solid transparent;
+      }
+
+      .mobile-nav-link:hover,
+      .mobile-nav-link.is-active {
+        background: var(--paper-note);
+        border-color: var(--ink-border);
+        color: var(--accent-text);
+      }
+
+      .pillars-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-note:nth-child(n) {
+        transform: none;
+      }
+
+      .modal-notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .margin-doodle {
+        display: none;
+      }
+
+      .crayon-fab-label {
+        display: none;
+      }
+
+      .crayon-fab {
+        padding: 10px 12px;
+      }
+
+      .drawing-banner {
+        width: calc(100vw - 28px);
+        justify-content: space-between;
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .crayon-btn {
+        width: 100%;
+      }
+
+      .contact-note-card {
+        transform: none;
+      }
+    }
+
+    /* Respetar preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      [data-draw] {
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+      }
+
+      .scroll-cue-link svg,
+      .hero-art-wrap:hover .boil-on-hover {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- =========================================================================
+       DEFINICIONES SVG GLOBALES: FILTROS DE TEXTURA DE CRAYÓN DE CERA
+       (x/y ampliados para evitar recortes en trazos horizontales o finos)
+       ========================================================================= -->
+  <svg class="svg-defs-hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Filtro principal: textura rugosa orgánica estilo crayón sobre papel -->
+      <filter id="crayon-rough" x="-15%" y="-25%" width="130%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Filtro más suave para detalles de ilustraciones e íconos -->
+      <filter id="crayon-soft" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Patrón de sombreado diagonal hecho a mano (hatching) -->
+      <pattern id="crayon-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d="M 0 3 Q 5 2 10 3.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.22" fill="none" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- Fondo fijo de papel arrugado + capa de dobleces con ligero parallax -->
+  <div class="paper-backdrop" aria-hidden="true"></div>
+  <svg class="paper-creases" aria-hidden="true" viewBox="0 0 1440 1024" preserveAspectRatio="none">
+    <g fill="none" stroke-linecap="round">
+      <path d="M -40 240 L 520 140 L 1060 320 L 1500 180" stroke="var(--paper-fold-dark)" stroke-width="3" />
+      <path d="M -40 243 L 520 143 L 1060 323 L 1500 183" stroke="var(--paper-fold-light)" stroke-width="2" />
+      <path d="M 380 -30 L 520 140 L 420 560 L 660 1050" stroke="var(--paper-fold-dark)" stroke-width="2.5" />
+      <path d="M 383 -30 L 523 140 L 423 560 L 663 1050" stroke="var(--paper-fold-light)" stroke-width="1.8" />
+      <path d="M 1180 -20 L 1060 320 L 1220 740 L 980 1060" stroke="var(--paper-fold-dark)" stroke-width="2.2" />
+      <path d="M -30 760 L 420 560 L 890 810 L 1490 690" stroke="var(--paper-fold-dark)" stroke-width="2.6" />
+      <path d="M -30 763 L 420 563 L 890 813 L 1490 693" stroke="var(--paper-fold-light)" stroke-width="1.8" />
+    </g>
+  </svg>
+
+  <!-- Hilo continuo de crayón ligado al scroll (generado dinámicamente al tamaño real del documento) -->
+  <div class="scroll-thread-layer" aria-hidden="true">
+    <svg id="scroll-thread-svg" class="scroll-thread-svg" preserveAspectRatio="none">
+      <path id="scroll-thread-ghost" fill="none" stroke="var(--ink-subtle)" stroke-width="2.5" stroke-dasharray="7 10" stroke-linecap="round" />
+      <path id="scroll-thread-active" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon-rough)" opacity="0.62" />
+      <!-- Punta de crayón que sigue el avance del scroll -->
+      <g id="scroll-crayon-tip" opacity="0">
+        <path d="M -2 0 L -14 -6 L -14 6 Z" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.8" stroke-linejoin="round" />
+        <rect x="-29" y="-6.5" width="15" height="13" rx="2" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="1.8" />
+        <line x1="-22" y1="-6" x2="-22" y2="6" stroke="var(--accent)" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Lienzo transparente del "Modo Garabato" (dibujar con crayón real encima de la página) -->
+  <canvas id="doodle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Banner de ayuda cuando el Modo Garabato está activo -->
+  <div class="drawing-banner" role="status" aria-live="polite">
+    <span>🖍️ <strong>Modo Garabato activo:</strong> dibuja libremente sobre el papel</span>
+    <button type="button" class="crayon-tool-btn" id="exit-drawing-banner" style="flex:0 0 auto; min-height:34px; padding:4px 12px;">
+      Salir
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       NAVEGACIÓN PRINCIPAL
+       ========================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio — Steven.dibuja">
+        <!-- Pequeño ícono de crayón SVG -->
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <g filter="url(#crayon-soft)">
+            <path d="M8 31 L14 14 L26 26 L9 32 Z" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M14 14 L25 5 C27 3.5 30 4 32 6 L34 8 C36 10 36 13 34 15 L26 26 Z" fill="var(--paper-note)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M18 11 L29 22" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M22 8 L32 18" stroke="var(--ink-border)" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M4 35 Q 9 33 15 35" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" />
+          </g>
+        </svg>
+        <span id="brand-name">Steven<span class="brand-dot">.dibuja</span></span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li>
+            <a href="#inicio" class="nav-link is-active">
+              Inicio
+              <svg class="nav-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 32 2 64 7 T 98 5" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#sobre-mi" class="nav-link">
+              Sobre mí
+              <svg class="nav-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 38 2 70 6 T 98 4" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#proyectos" class="nav-link">
+              Proyectos
+              <svg class="nav-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 5 Q 30 9 62 4 T 97 6" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#habilidades" class="nav-link">
+              Habilidades
+              <svg class="nav-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 40 3 72 7 T 98 4" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#contacto" class="nav-link">
+              Contacto
+              <svg class="nav-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7 Q 35 2 68 6 T 97 5" /></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Botón de tema Sol / Luna dibujado con crayón -->
+        <button type="button" class="icon-sketch-btn" id="theme-toggle" aria-label="Cambiar a tema oscuro" title="Cambiar entre papel claro y cartulina oscura">
+          <!-- Sol crayón -->
+          <svg class="theme-icon-sun" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <g filter="url(#crayon-soft)">
+              <circle cx="16" cy="16" r="6.2" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="2.2" />
+              <path d="M16 3.5 L16.4 7 M16 25 L15.6 28.5 M3.5 16 L7 15.6 M25 16.4 L28.5 16 M7.2 7.5 L9.8 10 M22.2 22 L24.8 24.5 M24.6 7.4 L22 10 M9.8 22.2 L7.2 24.8" stroke="var(--ink-border)" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+          </svg>
+          <!-- Luna y estrella crayón -->
+          <svg class="theme-icon-moon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <g filter="url(#crayon-soft)">
+              <path d="M22.5 19.8 A8.5 8.5 0 1 1 12.8 7.4 A6.8 6.8 0 0 0 22.5 19.8 Z" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M23.5 6 L24.3 8.2 L26.5 9 L24.3 9.8 L23.5 12 L22.7 9.8 L20.5 9 L22.7 8.2 Z" fill="var(--crayon-blue)" />
+            </g>
+          </svg>
+        </button>
+
+        <!-- Botón hamburguesa móvil -->
+        <button type="button" class="icon-sketch-btn menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" filter="url(#crayon-soft)">
+              <path id="burger-top" d="M4 7 Q 12 6 20 7.2" />
+              <path id="burger-mid" d="M4 12.2 Q 12 11.4 20 12.2" />
+              <path id="burger-bot" d="M4 17.4 Q 12 18.2 20 17" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú desplegable para celular -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#inicio" class="mobile-nav-link is-active">Inicio <span>↘</span></a></li>
+      <li><a href="#sobre-mi" class="mobile-nav-link">Sobre mí <span>↘</span></a></li>
+      <li><a href="#proyectos" class="mobile-nav-link">Proyectos <span>↘</span></a></li>
+      <li><a href="#habilidades" class="mobile-nav-link">Habilidades <span>↘</span></a></li>
+      <li><a href="#contacto" class="mobile-nav-link">Contacto <span>↘</span></a></li>
+    </ul>
+  </div>
+
+  <!-- =========================================================================
+       CONTENIDO PRINCIPAL
+       ========================================================================= -->
+  <main>
+    <!-- =======================================================================
+         SECCIÓN 1: INICIO (HERO)
+         ======================================================================= -->
+    <section id="inicio" class="hero">
+      <!-- Garabato sutil de margen con parallax -->
+      <svg class="margin-doodle" data-parallax="0.14" style="top: 90px; left: 24px; width: 64px;" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+        <path d="M35 8 L39 27 L58 29 L43 40 L48 59 L34 48 L19 58 L24 39 L10 28 L29 26 Z" stroke="var(--crayon-yellow)" stroke-width="3.2" stroke-linejoin="round" fill="var(--crayon-yellow-soft)" filter="url(#crayon-rough)" />
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Columna de texto -->
+          <div class="hero-copy">
+            <div class="hero-doodle-greeting reveal">
+              <span id="hero-greeting">¡Hola! Soy Steven, pasa a mi cuaderno</span>
+              <svg viewBox="0 0 40 32" fill="none" aria-hidden="true">
+                <path data-draw d="M4 6 Q 22 4 30 24" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" filter="url(#crayon-soft)" />
+                <path data-draw d="M22 20 L31 26 L34 16" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon-soft)" />
+              </svg>
+            </div>
+
+            <h1 class="hero-title reveal" style="--delay: 80ms;">
+              Hago que el
+              <span class="circled-word">
+                diseño
+                <!-- Óvalo de crayón auto-dibujable alrededor de "diseño" -->
+                <svg viewBox="0 0 180 76" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path data-draw style="--draw-delay: 0.35s; --draw-duration: 1.2s;" d="M26 14 C 76 2, 166 7, 172 36 C 176 64, 92 72, 24 63 C -2 58, 4 21, 44 13" stroke="var(--accent)" stroke-width="4.2" stroke-linecap="round" filter="url(#crayon-rough)" />
+                </svg>
+              </span>
+              cobre vida con
+              <span class="underlined-word">
+                código e IA
+                <svg viewBox="0 0 210 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path data-draw style="--draw-delay: 0.65s;" d="M4 9 Q 62 3 118 10 T 206 7" stroke="var(--crayon-blue)" stroke-width="4.5" stroke-linecap="round" filter="url(#crayon-rough)" />
+                  <path data-draw style="--draw-delay: 0.85s;" d="M16 15 Q 92 11 196 14" stroke="var(--crayon-yellow)" stroke-width="3.4" stroke-linecap="round" filter="url(#crayon-rough)" />
+                </svg>
+              </span>
+            </h1>
+
+            <p class="hero-lead reveal" id="hero-bio" style="--delay: 160ms;">
+              Soy desarrollador junior apasionado por la inteligencia artificial y la programación, pero donde realmente disfruto perder la noción del tiempo es <span class="crayon-highlight">diseñando interfaces cálidas, claras y memorables</span>.
+            </p>
+
+            <div class="hero-actions reveal" style="--delay: 240ms;">
+              <a href="#proyectos" class="crayon-btn crayon-btn--primary">
+                Ver mis proyectos
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12 Q 12 11 19 12 M14 6 L20 12 L14 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="#contacto" class="crayon-btn">
+                Charlemos
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6 L20 6 L20 16 L11 16 L6 20 L7 16 L4 16 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-margin-note reveal" style="--delay: 320ms;">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 4 L16 11 L23 13 L16 15 L14 22 L12 15 L5 13 L12 11 Z" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+              <span>Tip creativo: abre la <strong>Caja de Crayones</strong> abajo a la derecha para cambiar colores o dibujar sobre la hoja.</span>
+            </div>
+          </div>
+
+          <!-- Columna de ilustración original SVG en capas (con parallax y auto-dibujo) -->
+          <div class="hero-art-wrap reveal reveal--right" style="--delay: 180ms;" id="hero-art-wrap">
+            <svg class="hero-illustration" viewBox="0 0 520 460" fill="none" role="img" aria-label="Ilustración dibujada con crayones de un cuaderno de diseño UI conectado con código e inteligencia artificial">
+              <!-- Capa 1: Mancha suave de fondo y garabatos lejanos -->
+              <g class="parallax-layer" data-depth="10">
+                <path d="M72 122 C 95 45, 290 25, 410 88 C 505 138, 495 315, 396 385 C 292 458, 92 426, 56 324 C 24 234, 48 192, 72 122 Z" fill="var(--paper-note)" opacity="0.72" filter="url(#crayon-rough)" />
+                <!-- Espiral y estrellitas -->
+                <path data-draw style="--draw-delay: 0.4s;" d="M448 64 C 464 56, 476 74, 462 84 C 446 95, 434 74, 448 64" stroke="var(--crayon-blue)" stroke-width="3" stroke-linecap="round" filter="url(#crayon-soft)" />
+                <path data-draw style="--draw-delay: 0.55s;" d="M62 86 L67 99 L80 102 L68 108 L64 121 L59 109 L46 104 L58 98 Z" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="468" cy="340" r="9" fill="var(--crayon-green)" opacity="0.5" filter="url(#crayon-soft)" />
+              </g>
+
+              <!-- Capa 2: Cuaderno principal de diseño UI -->
+              <g class="parallax-layer boil-on-hover" data-depth="18" filter="url(#crayon-soft)">
+                <!-- Sombra crayón del cuaderno -->
+                <rect x="86" y="106" width="298" height="248" rx="18" fill="var(--ink-subtle)" transform="rotate(-3 235 230)" />
+                <!-- Hoja del cuaderno -->
+                <rect x="78" y="96" width="298" height="248" rx="16" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="3.2" transform="rotate(-3 227 220)" />
+                <!-- Anillos de espiral en el lomo izquierdo -->
+                <g stroke="var(--ink-border)" stroke-width="2.6" stroke-linecap="round">
+                  <path d="M68 134 C 55 130, 56 147, 74 146" />
+                  <path d="M70 168 C 57 164, 58 181, 76 180" />
+                  <path d="M72 202 C 59 198, 60 215, 78 214" />
+                  <path d="M74 236 C 61 232, 62 249, 80 248" />
+                  <path d="M76 270 C 63 266, 64 283, 82 282" />
+                  <path d="M78 304 C 65 300, 66 317, 84 316" />
+                </g>
+
+                <!-- Interfaz bocetada dentro del cuaderno (diseño protagonista) -->
+                <g transform="rotate(-3 227 220)">
+                  <!-- Barra superior de mini ventana -->
+                  <path data-draw d="M104 124 Q 228 119 354 125" stroke="var(--ink-border)" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="116" cy="112" r="4.5" fill="var(--crayon-coral)" stroke="var(--ink-border)" stroke-width="1.6" />
+                  <circle cx="132" cy="112" r="4.5" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.6" />
+                  <circle cx="148" cy="112" r="4.5" fill="var(--crayon-green)" stroke="var(--ink-border)" stroke-width="1.6" />
+
+                  <!-- Bloque hero bocetado con curva Bézier de diseñador -->
+                  <rect x="108" y="140" width="144" height="94" rx="10" fill="var(--paper-note-blue)" stroke="var(--ink-border)" stroke-width="2.2" />
+                  <path data-draw style="--draw-delay: 0.45s;" d="M122 214 C 146 154, 198 222, 236 162" stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round" />
+                  <!-- Nodos de herramienta pluma (diseño UI) -->
+                  <line x1="122" y1="214" x2="150" y2="162" stroke="var(--crayon-blue)" stroke-width="1.8" stroke-dasharray="4 3" />
+                  <circle cx="150" cy="162" r="4" fill="var(--paper-card)" stroke="var(--crayon-blue)" stroke-width="2" />
+                  <rect x="118" y="210" width="8" height="8" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.6" />
+                  <rect x="232" y="158" width="8" height="8" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.6" />
+
+                  <!-- Muestras de color a la derecha -->
+                  <rect x="266" y="140" width="84" height="36" rx="8" fill="var(--accent)" opacity="0.86" stroke="var(--ink-border)" stroke-width="2" />
+                  <rect x="266" y="186" width="38" height="48" rx="8" fill="var(--crayon-yellow)" opacity="0.88" stroke="var(--ink-border)" stroke-width="2" />
+                  <rect x="312" y="186" width="38" height="48" rx="8" fill="var(--crayon-green)" opacity="0.84" stroke="var(--ink-border)" stroke-width="2" />
+
+                  <!-- Renglones garabateados y botón -->
+                  <path data-draw style="--draw-delay: 0.7s;" d="M110 256 Q 170 252 248 257" stroke="var(--ink-border)" stroke-width="3" stroke-linecap="round" />
+                  <path data-draw style="--draw-delay: 0.8s;" d="M110 274 Q 160 271 224 274" stroke="var(--ink-muted)" stroke-width="2.6" stroke-linecap="round" />
+                  <rect x="110" y="290" width="96" height="30" rx="14" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="2.2" />
+                  <path d="M132 305 Q 158 303 184 306" stroke="#fffdf7" stroke-width="2.8" stroke-linecap="round" />
+
+                  <!-- Corazón dibujado a mano -->
+                  <path data-draw style="--draw-delay: 0.95s;" d="M312 296 C 312 284, 330 282, 330 296 C 330 308, 312 318, 312 318 C 312 318, 294 308, 294 296 C 294 282, 312 284, 312 296 Z" fill="var(--crayon-coral)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" />
+                </g>
+              </g>
+
+              <!-- Capa 3: Amiguito IA / Chispa creativa flotando arriba a la derecha -->
+              <g class="parallax-layer" data-depth="28" filter="url(#crayon-soft)">
+                <g transform="translate(342, 38) rotate(6)">
+                  <!-- Nota adhesiva con robotcito IA -->
+                  <rect x="0" y="14" width="128" height="114" rx="10" fill="var(--paper-note-alt)" stroke="var(--ink-border)" stroke-width="2.6" />
+                  <!-- Cinta adhesiva -->
+                  <path d="M40 4 L92 6 L88 22 L38 20 Z" fill="var(--tape-bg)" stroke="var(--tape-edge)" stroke-width="1.2" />
+                  <!-- Cabecita amigable IA -->
+                  <line x1="64" y1="30" x2="64" y2="43" stroke="var(--ink-border)" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="64" cy="27" r="5" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="2" />
+                  <rect x="34" y="43" width="60" height="44" rx="14" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.4" />
+                  <circle cx="52" cy="63" r="4.2" fill="var(--ink-border)" />
+                  <circle cx="76" cy="63" r="4.2" fill="var(--ink-border)" />
+                  <path d="M54 74 Q 64 81 74 74" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
+                  <!-- Etiqueta "IA + ideas" -->
+                  <text x="64" y="110" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="18" fill="var(--ink-primary)">IA + ideas</text>
+                </g>
+              </g>
+
+              <!-- Capa 4: Tarjetita de código </> abajo a la izquierda + Gran Crayón -->
+              <g class="parallax-layer" data-depth="34" filter="url(#crayon-soft)">
+                <!-- Nota de código </> -->
+                <g transform="translate(32, 318) rotate(-8)">
+                  <rect x="0" y="0" width="124" height="74" rx="12" fill="var(--paper-note)" stroke="var(--ink-border)" stroke-width="2.6" />
+                  <text x="62" y="45" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="34" fill="var(--crayon-blue)">&lt;/&gt;</text>
+                  <text x="62" y="64" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--ink-secondary)">código limpio</text>
+                </g>
+
+                <!-- Gran Crayón de Cera dibujado a mano (apoyado a la derecha) -->
+                <g transform="translate(364, 240) rotate(26)">
+                  <!-- Sombra -->
+                  <path d="M16 14 L54 14 L54 148 L35 186 L16 148 Z" fill="var(--ink-subtle)" transform="translate(6, 7)" />
+                  <!-- Cuerpo de cera -->
+                  <path d="M16 12 Q 35 6 54 12 L54 146 L35 184 L16 146 Z" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="2.8" stroke-linejoin="round" />
+                  <!-- Envoltura de papel del crayón -->
+                  <rect x="16" y="40" width="38" height="86" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.4" />
+                  <path d="M16 54 Q 25 48 35 54 T 54 54" stroke="var(--ink-border)" stroke-width="2.5" fill="none" />
+                  <path d="M16 112 Q 25 106 35 112 T 54 112" stroke="var(--ink-border)" stroke-width="2.5" fill="none" />
+                  <ellipse cx="35" cy="83" rx="12" ry="18" fill="var(--accent)" opacity="0.25" stroke="var(--ink-border)" stroke-width="1.8" />
+                  <text x="35" y="88" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="14" fill="var(--ink-primary)">UI</text>
+                </g>
+
+                <!-- Flecha garabateada conectando nota IA con cuaderno -->
+                <path data-draw style="--draw-delay: 1.05s;" d="M370 162 Q 350 184 328 176" stroke="var(--crayon-green)" stroke-width="2.8" stroke-linecap="round" />
+                <path data-draw style="--draw-delay: 1.15s;" d="M336 168 L325 176 L335 186" stroke="var(--crayon-green)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-scroll-cue">
+          <a href="#sobre-mi" class="scroll-cue-link" aria-label="Bajar a la sección Sobre mí">
+            <span>Baja para dibujar el recorrido</span>
+            <svg viewBox="0 0 32 42" fill="none" aria-hidden="true">
+              <path d="M16 4 Q 13 18 17 34 M9 26 L17 36 L24 25" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon-soft)" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCIÓN 2: SOBRE MÍ
+         ======================================================================= -->
+    <section id="sobre-mi">
+      <!-- Garabato margen derecho -->
+      <svg class="margin-doodle" data-parallax="-0.12" style="top: 64px; right: 28px; width: 72px;" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M12 46 Q 28 14 44 46 T 72 34" stroke="var(--crayon-green)" stroke-width="3.6" stroke-linecap="round" filter="url(#crayon-rough)" />
+        <circle cx="56" cy="18" r="5" fill="var(--crayon-coral)" />
+      </svg>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">01 · Un poco de mi historia</div>
+          <div class="section-title-wrap">
+            <h2>Sobre mí</h2>
+            <svg class="title-underline" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path data-draw d="M4 11 Q 56 3 114 11 T 216 7" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" filter="url(#crayon-rough)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Retrato ilustrado a mano estilo Polaroid con cinta adhesiva -->
+          <div class="reveal reveal--left">
+            <figure class="polaroid-frame">
+              <span class="washi-tape" aria-hidden="true"></span>
+              <div class="polaroid-art">
+                <svg viewBox="0 0 320 320" fill="none" role="img" aria-label="Retrato ilustrado estilo crayón de Steven con audífonos y un crayón en mano">
+                  <!-- Fondo cálido con trazos de sombreado -->
+                  <rect width="320" height="320" fill="var(--paper-note)" />
+                  <path d="M22 68 Q 95 42 178 66 T 302 58" stroke="var(--crayon-yellow)" stroke-width="18" stroke-linecap="round" opacity="0.35" filter="url(#crayon-rough)" />
+                  <path d="M18 240 Q 120 218 298 250" stroke="var(--crayon-blue)" stroke-width="16" stroke-linecap="round" opacity="0.16" filter="url(#crayon-rough)" />
+
+                  <!-- Garabatos creativos flotando alrededor de la cabeza -->
+                  <g filter="url(#crayon-soft)">
+                    <path d="M52 72 L56 83 L67 86 L56 91 L52 102 L48 91 L37 86 L48 83 Z" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.8" />
+                    <text x="242" y="88" font-family="Caveat Brush, cursive" font-size="26" fill="var(--crayon-blue)" transform="rotate(10 242 88)">&lt;/&gt;</text>
+                    <path d="M244 134 C 258 124, 272 138, 258 148 C 248 156, 266 164, 274 156" stroke="var(--crayon-green)" stroke-width="3" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Personaje Steven dibujado estilo cuaderno -->
+                  <g filter="url(#crayon-soft)">
+                    <!-- Sudadera / hombros -->
+                    <path d="M62 320 C 66 248, 108 228, 160 228 C 212 228, 254 248, 258 320 Z" fill="var(--crayon-blue)" stroke="var(--ink-border)" stroke-width="3.2" stroke-linejoin="round" />
+                    <!-- Sombreado artesanal en la sudadera -->
+                    <path d="M88 264 L112 244 M94 286 L124 258 M204 256 L232 282" stroke="var(--ink-border)" stroke-width="1.6" opacity="0.28" stroke-linecap="round" />
+                    <!-- Cordones de la sudadera + bolsillo/badge UI -->
+                    <path d="M138 232 L134 274 M182 232 L186 274" stroke="var(--paper-card)" stroke-width="3" stroke-linecap="round" />
+                    <rect x="142" y="280" width="36" height="22" rx="6" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2" />
+                    <text x="160" y="296" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="15" fill="var(--accent)">UI</text>
+
+                    <!-- Cuello -->
+                    <path d="M142 204 L142 234 Q 160 244 178 234 L178 204 Z" fill="#f3cfa8" stroke="var(--ink-border)" stroke-width="2.8" />
+
+                    <!-- Diadema de audífonos -->
+                    <path d="M96 154 C 94 94, 226 94, 224 154" stroke="var(--ink-border)" stroke-width="6.5" stroke-linecap="round" fill="none" />
+                    <path d="M96 154 C 94 94, 226 94, 224 154" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    <!-- Copas de audífonos -->
+                    <rect x="82" y="138" width="22" height="40" rx="10" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="2.8" />
+                    <rect x="216" y="138" width="22" height="40" rx="10" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="2.8" />
+
+                    <!-- Rostro -->
+                    <path d="M104 146 C 104 106, 216 106, 216 146 C 216 192, 192 216, 160 216 C 128 216, 104 192, 104 146 Z" fill="#f7d7b5" stroke="var(--ink-border)" stroke-width="3" />
+
+                    <!-- Cabello con trazo expresivo -->
+                    <path d="M98 142 C 98 96, 140 82, 174 86 C 208 90, 222 114, 220 144 C 210 124, 194 118, 178 122 C 166 108, 140 112, 124 128 C 114 120, 106 132, 98 142 Z" fill="#2c2522" stroke="var(--ink-border)" stroke-width="2.8" stroke-linejoin="round" />
+
+                    <!-- Lentes creativos ligeros -->
+                    <rect x="118" y="144" width="34" height="24" rx="8" fill="rgba(255,255,255,0.22)" stroke="var(--ink-border)" stroke-width="2.5" />
+                    <rect x="168" y="144" width="34" height="24" rx="8" fill="rgba(255,255,255,0.22)" stroke="var(--ink-border)" stroke-width="2.5" />
+                    <path d="M152 155 Q 160 152 168 155" stroke="var(--ink-border)" stroke-width="2.5" />
+
+                    <!-- Ojos y sonrisa cálida -->
+                    <circle cx="135" cy="156" r="3.8" fill="#231f20" />
+                    <circle cx="185" cy="156" r="3.8" fill="#231f20" />
+                    <ellipse cx="122" cy="176" rx="8" ry="4.5" fill="#e04f3e" opacity="0.28" />
+                    <ellipse cx="198" cy="176" rx="8" ry="4.5" fill="#e04f3e" opacity="0.28" />
+                    <path d="M144 185 Q 160 198 176 184" stroke="#231f20" stroke-width="3" stroke-linecap="round" />
+
+                    <!-- Mano levantada sosteniendo un crayón gigante -->
+                    <g transform="translate(226, 184) rotate(18)">
+                      <path d="M12 0 L28 0 L28 66 L20 84 L12 66 Z" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="2.4" stroke-linejoin="round" />
+                      <rect x="12" y="18" width="16" height="32" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2" />
+                      <circle cx="20" cy="48" r="13" fill="#f7d7b5" stroke="var(--ink-border)" stroke-width="2.5" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="polaroid-caption" id="about-caption">Steven · bocetando antes de codear</figcaption>
+              <p class="polaroid-subcaption" id="about-location">📍 Disponible para proyectos & equipos remotos</p>
+            </figure>
+          </div>
+
+          <!-- Historia y pilares -->
+          <div class="about-story reveal reveal--right" style="--delay: 120ms;">
+            <div id="about-paragraphs">
+              <p>
+                Empecé a programar por pura curiosidad: quería saber cómo cobraban vida las páginas y aplicaciones que usaba todos los días. En el camino descubrí el mundo de la <strong>Inteligencia Artificial</strong> y me atrapó su capacidad para potenciar nuestra creatividad.
+              </p>
+              <p>
+                Pero pronto me di cuenta de algo clave: lo que más me emociona de cada proyecto no es solo que funcione, sino <strong>cómo se siente usarlo</strong>. Pienso primero con papel, lápiz y empatía por el usuario, y luego traduzco cada boceto en código limpio, accesible y lleno de microinteracciones.
+              </p>
+            </div>
+
+            <blockquote class="about-quote" id="about-quote">
+              “El código construye el puente, la IA abre nuevos caminos, pero el diseño es lo que hace que quieras cruzarlo con una sonrisa.”
+            </blockquote>
+
+            <div class="pillars-grid" id="about-pillars">
+              <!-- Rellenado también desde PORTFOLIO_DATA -->
+              <article class="pillar-note">
+                <svg class="pillar-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+                  <g filter="url(#crayon-soft)">
+                    <path d="M8 32 C 10 14, 24 8, 34 10 C 36 22, 28 34, 12 34 Z" fill="var(--accent)" opacity="0.25" stroke="var(--ink-border)" stroke-width="2.2" />
+                    <path d="M10 34 L30 12" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="31" cy="11" r="3.5" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.8" />
+                  </g>
+                </svg>
+                <h3>Diseño primero</h3>
+                <p>Cuido la tipografía, el ritmo visual y cada detalle táctil para que la interfaz se entienda sin esfuerzo.</p>
+              </article>
+
+              <article class="pillar-note">
+                <svg class="pillar-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+                  <g filter="url(#crayon-soft)">
+                    <path d="M15 13 L7 21 L15 29 M27 13 L35 21 L27 29 M23 9 L19 33" stroke="var(--crayon-blue)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                </svg>
+                <h3>Código expresivo</h3>
+                <p>HTML semántico, CSS artesanal y JavaScript limpio para dar vida a diseños sin sacrificar rendimiento.</p>
+              </article>
+
+              <article class="pillar-note">
+                <svg class="pillar-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+                  <g filter="url(#crayon-soft)">
+                    <path d="M21 5 L24 16 L35 19 L24 22 L21 33 L18 22 L7 19 L18 16 Z" fill="var(--crayon-green)" opacity="0.4" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" />
+                    <circle cx="33" cy="10" r="3" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.6" />
+                  </g>
+                </svg>
+                <h3>IA como pincel</h3>
+                <p>Integro modelos y flujos de IA para prototipar más rápido y crear experiencias inteligentes realmente útiles.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCIÓN 3: PROYECTOS
+         ======================================================================= -->
+    <section id="proyectos">
+      <svg class="margin-doodle" data-parallax="0.16" style="top: 110px; left: 22px; width: 68px;" viewBox="0 0 76 76" fill="none" aria-hidden="true">
+        <path d="M14 58 L38 14 L62 58 Z" fill="var(--crayon-blue)" opacity="0.22" stroke="var(--crayon-blue)" stroke-width="3" stroke-linejoin="round" filter="url(#crayon-rough)" />
+      </svg>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">02 · Bocetos hechos realidad</div>
+          <div class="section-title-wrap">
+            <h2>Proyectos</h2>
+            <svg class="title-underline" viewBox="0 0 220 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path data-draw d="M4 10 Q 64 16 122 6 T 216 11" stroke="var(--crayon-blue)" stroke-width="4.5" stroke-linecap="round" filter="url(#crayon-rough)" />
+            </svg>
+          </div>
+          <p class="section-subtitle">
+            Una selección de proyectos de ejemplo donde mezclo diseño visual, código frontend e ideas con IA. Haz clic en <strong>“Ver boceto”</strong> en cualquiera para inspeccionar el proceso detrás de la interfaz.
+          </p>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar proyectos por categoría">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="design" role="tab" aria-selected="false">Diseño UI/UX</button>
+          <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">IA + Web</button>
+          <button type="button" class="filter-btn" data-filter="lab" role="tab" aria-selected="false">Experimentos</button>
+        </div>
+
+        <!-- Cuadrícula generada dinámicamente desde PORTFOLIO_DATA -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCIÓN 4: HABILIDADES Y PROCESO CREATIVO
+         ======================================================================= -->
+    <section id="habilidades">
+      <svg class="margin-doodle" data-parallax="-0.15" style="top: 84px; right: 26px; width: 70px;" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <circle cx="40" cy="40" r="24" stroke="var(--crayon-coral)" stroke-width="3.2" stroke-dasharray="10 8" filter="url(#crayon-rough)" />
+        <path d="M32 40 L38 46 L50 32" stroke="var(--crayon-green)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">03 · Mi estuche de herramientas</div>
+          <div class="section-title-wrap">
+            <h2>Habilidades</h2>
+            <svg class="title-underline" viewBox="0 0 230 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path data-draw d="M4 12 Q 66 3 130 11 T 226 7" stroke="var(--crayon-green)" stroke-width="4.5" stroke-linecap="round" filter="url(#crayon-rough)" />
+            </svg>
+          </div>
+          <p class="section-subtitle">
+            Pasa el cursor o toca cualquier habilidad para leer mi nota al margen sobre cómo la uso en mis proyectos.
+          </p>
+        </div>
+
+        <!-- 3 Pilares de habilidades renderizados desde PORTFOLIO_DATA -->
+        <div class="skills-layout" id="skills-layout"></div>
+
+        <!-- Bloque extra: Mi proceso creativo en 4 garabatos -->
+        <div class="process-box reveal">
+          <div class="process-heading">
+            <span class="hand-note">Cómo paso de una hoja en blanco a un producto real</span>
+            <h3>Mi flujo creativo en 4 garabatos</h3>
+          </div>
+
+          <div class="process-steps">
+            <div class="process-step">
+              <span class="process-step-num">1</span>
+              <svg class="process-step-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <g filter="url(#crayon-soft)">
+                  <path d="M22 24 C 22 12, 58 12, 58 28 C 58 40, 48 44, 46 54 L34 54 C 32 44, 22 40, 22 24 Z" fill="var(--crayon-yellow-soft)" stroke="var(--ink-border)" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M34 60 L46 60 M36 66 L44 66" stroke="var(--ink-border)" stroke-width="2.5" stroke-linecap="round" />
+                  <path data-draw d="M40 6 L40 10 M14 26 L9 24 M66 26 L71 24 M20 12 L16 8 M60 12 L64 8" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
+                </g>
+              </svg>
+              <h3>Bocetar</h3>
+              <p>Exploro ideas rápido con garabatos sin miedo a equivocarme.</p>
+              <svg class="process-arrow" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+                <path data-draw d="M4 16 Q 22 4 38 14 M31 8 L40 14 L32 20" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon-soft)" />
+              </svg>
+            </div>
+
+            <div class="process-step">
+              <span class="process-step-num">2</span>
+              <svg class="process-step-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <g filter="url(#crayon-soft)">
+                  <rect x="14" y="16" width="52" height="44" rx="8" fill="var(--paper-note-blue)" stroke="var(--ink-border)" stroke-width="2.5" />
+                  <path data-draw d="M22 48 C 30 24, 48 52, 58 26" stroke="var(--crayon-blue)" stroke-width="3" stroke-linecap="round" />
+                  <rect x="19" y="45" width="7" height="7" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.6" />
+                  <rect x="54" y="23" width="7" height="7" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.6" />
+                </g>
+              </svg>
+              <h3>Diseñar UI</h3>
+              <p>Defino jerarquía, color, tipografía y microinteracciones coherentes.</p>
+              <svg class="process-arrow" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+                <path data-draw style="--draw-delay: 0.25s;" d="M4 10 Q 22 22 38 12 M31 7 L40 12 L32 19" stroke="var(--crayon-blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon-soft)" />
+              </svg>
+            </div>
+
+            <div class="process-step">
+              <span class="process-step-num">3</span>
+              <svg class="process-step-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <g filter="url(#crayon-soft)">
+                  <path d="M40 12 L46 31 L65 37 L46 43 L40 62 L34 43 L15 37 L34 31 Z" fill="var(--crayon-green)" opacity="0.45" stroke="var(--ink-border)" stroke-width="2.4" stroke-linejoin="round" />
+                  <circle cx="59" cy="19" r="5" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.8" />
+                  <circle cx="21" cy="56" r="4" fill="var(--crayon-coral)" stroke="var(--ink-border)" stroke-width="1.8" />
+                </g>
+              </svg>
+              <h3>Potenciar con IA</h3>
+              <p>Uso IA para iterar variantes, pulir flujos y sumar funciones inteligentes.</p>
+              <svg class="process-arrow" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+                <path data-draw style="--draw-delay: 0.45s;" d="M4 16 Q 22 4 38 14 M31 8 L40 14 L32 20" stroke="var(--crayon-green)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon-soft)" />
+              </svg>
+            </div>
+
+            <div class="process-step">
+              <span class="process-step-num">4</span>
+              <svg class="process-step-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <g filter="url(#crayon-soft)">
+                  <rect x="12" y="18" width="56" height="42" rx="9" fill="var(--paper-note)" stroke="var(--ink-border)" stroke-width="2.5" />
+                  <line x1="12" y1="30" x2="68" y2="30" stroke="var(--ink-border)" stroke-width="2" />
+                  <text x="40" y="51" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="22" fill="var(--accent)">&lt;/&gt;</text>
+                </g>
+              </svg>
+              <h3>Dar vida</h3>
+              <p>Maqueto responsive y afino animaciones hasta que la página respire.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCIÓN 5: CONTACTO (POSTAL DE LIBRETA)
+         ======================================================================= -->
+    <section id="contacto">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">04 · Envíame una postal</div>
+          <div class="section-title-wrap">
+            <h2>Contacto</h2>
+            <svg class="title-underline" viewBox="0 0 210 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path data-draw d="M4 11 Q 54 4 108 11 T 206 7" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" filter="url(#crayon-rough)" />
+            </svg>
+          </div>
+          <p class="section-subtitle">
+            ¿Tienes un proyecto bonito en mente, una oportunidad junior o simplemente ganas de charlar sobre diseño e IA? Escríbeme aquí.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Postal con formulario -->
+          <div class="postcard reveal reveal--left">
+            <div class="plane-stage" aria-hidden="true">
+              <svg id="paper-plane" class="paper-plane-svg" viewBox="0 0 74 56" fill="none">
+                <g filter="url(#crayon-soft)">
+                  <path d="M4 28 L68 6 L44 50 L31 35 L4 28 Z" fill="var(--paper-note)" stroke="var(--ink-border)" stroke-width="2.4" stroke-linejoin="round" />
+                  <path d="M68 6 L31 35 L33 48 L41 38" stroke="var(--ink-border)" stroke-width="2.1" stroke-linejoin="round" />
+                  <path d="M12 29 L56 12" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="postcard-head">
+              <div>
+                <h3>Mándame un mensaje</h3>
+                <p class="hand-note">Prometo responder con café y buenas ideas ☕</p>
+              </div>
+              <!-- Estampilla SVG dibujada a mano -->
+              <svg class="postage-stamp" viewBox="0 0 82 94" fill="none" aria-hidden="true">
+                <g filter="url(#crayon-soft)">
+                  <path d="M6 6 L76 6 L76 88 L6 88 Z" fill="var(--paper-note)" stroke="var(--ink-border)" stroke-width="2.4" stroke-dasharray="6 4" />
+                  <rect x="13" y="13" width="56" height="68" rx="4" fill="var(--paper-note-blue)" stroke="var(--ink-border)" stroke-width="1.8" />
+                  <path d="M41 24 L47 40 L60 44 L47 48 L41 64 L35 48 L22 44 L35 40 Z" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.8" stroke-linejoin="round" />
+                  <text x="41" y="76" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="11" fill="var(--ink-primary)">STEVEN 26</text>
+                </g>
+              </svg>
+            </div>
+
+            <form id="contact-form" novalidate>
+              <div class="form-field">
+                <label for="contact-name" class="form-label">Tu nombre</label>
+                <input id="contact-name" name="name" type="text" class="sketch-input" placeholder="Ej. Laura Méndez" autocomplete="name" required />
+                <span class="field-error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email" class="form-label">Tu correo</label>
+                <input id="contact-email" name="email" type="email" class="sketch-input" placeholder="laura@ejemplo.com" autocomplete="email" required />
+                <span class="field-error" id="error-email" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" class="form-label">Cuéntame tu idea</label>
+                <textarea id="contact-message" name="message" class="sketch-textarea" placeholder="Hola Steven, vi tu portafolio y me encantaría hablar sobre..." required></textarea>
+                <span class="field-error" id="error-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-footer">
+                <span class="hand-note" style="color: var(--ink-muted); font-size: 0.96rem;">* Demostración interactiva lista para conectar a Formspree/EmailJS</span>
+                <button type="submit" class="crayon-btn crayon-btn--primary" id="contact-submit">
+                  Enviar postal
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 12 L21 4 L15 20 L11 13 L3 12 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Tarjeta lateral con correo directo + redes -->
+          <div class="contact-side reveal reveal--right" style="--delay: 140ms;">
+            <div class="sketch-card contact-note-card">
+              <span class="washi-tape" aria-hidden="true"></span>
+              <h3>Correo directo</h3>
+              <p>Si prefieres ir directo al grano, copia mi correo con un clic:</p>
+              <div class="email-copy-row">
+                <span class="email-address" id="direct-email">hola@steven.dev</span>
+                <button type="button" class="crayon-btn crayon-btn--sm" id="copy-email-btn">
+                  Copiar
+                </button>
+              </div>
+            </div>
+
+            <div class="sketch-card" style="padding: 24px;">
+              <h3>Encuéntrame por aquí</h3>
+              <p style="font-size: 1rem;">Cambia estos enlaces de ejemplo por tus perfiles reales en <code>PORTFOLIO_DATA</code>.</p>
+              <ul class="social-grid" id="social-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER CON FIRMA MANUSCRITA AUTO-DIBUJABLE
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <!-- Firma SVG manuscrita "Steven" -->
+      <svg class="signature-svg" viewBox="0 0 220 72" fill="none" aria-label="Firma manuscrita de Steven">
+        <path data-draw style="--draw-duration: 1.5s;" d="M36 22 C 20 12, 12 30, 26 36 C 42 42, 34 58, 16 54 M52 14 L46 50 M40 28 L60 26 M64 40 C 76 38, 78 28, 68 30 C 60 32, 62 49, 76 46 M84 30 L92 48 L104 29 M110 40 C 122 38, 124 28, 114 30 C 106 32, 108 49, 122 46 M132 48 L136 30 C 142 26, 150 32, 150 48 M28 62 Q 110 54 188 60" stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon-rough)" />
+      </svg>
+
+      <p id="footer-copy">Hecho a mano por <strong>Steven</strong> con crayones digitales, SVG y mucha pasión por el diseño.</p>
+
+      <a href="#inicio" class="back-to-top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 19 Q 11 11 12 5 M6 10 L12 4 L18 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Volver arriba
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL INTERACTIVO "VER BOCETO / PROCESO DE DISEÑO"
+       ========================================================================= -->
+  <div class="sketch-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="sketch-modal-sheet">
+      <button type="button" class="modal-close-btn" id="modal-close" aria-label="Cerrar ventana de boceto">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <span class="hand-note" id="modal-category">Boceto de proceso</span>
+      <h3 id="modal-title" style="font-size: 2rem; margin-top: 2px;">Proyecto</h3>
+      <p id="modal-summary" style="margin-top: 6px;"></p>
+
+      <div class="modal-wireframe-box" id="modal-wireframe"></div>
+
+      <div class="modal-notes-grid">
+        <div class="modal-note-box">
+          <h4>✏️ Decisión de Diseño</h4>
+          <p id="modal-design-note"></p>
+        </div>
+        <div class="modal-note-box">
+          <h4>✨ Toque de Código & IA</h4>
+          <p id="modal-tech-note"></p>
+        </div>
+      </div>
+
+      <div class="project-actions" id="modal-links" style="border-top: none; padding-top: 0;"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SORPRESA INTERACTIVA: ESTUCHE DE CRAYONES FLOTANTE
+       ========================================================================= -->
+  <aside class="crayon-dock" id="crayon-dock" aria-label="Estuche interactivo de crayones">
+    <div class="crayon-panel" id="crayon-panel" aria-hidden="true">
+      <div class="crayon-panel-title">Estuche de Crayones</div>
+      <p class="crayon-panel-sub">Elige el crayón acento de la página o activa el Modo Garabato para dibujar encima.</p>
+
+      <div class="crayon-swatches" role="group" aria-label="Elegir color de crayón">
+        <button type="button" class="crayon-pick is-selected" data-pick-crayon="coral" aria-label="Crayón Coral" title="Crayón Coral">
+          <svg viewBox="0 0 32 58" fill="none"><path d="M16 2 L26 18 L26 54 L6 54 L6 18 Z" fill="var(--crayon-coral)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" /><rect x="6" y="24" width="20" height="20" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="1.8" /><line x1="6" y1="31" x2="26" y2="31" stroke="var(--crayon-coral)" stroke-width="3" /></svg>
+        </button>
+        <button type="button" class="crayon-pick" data-pick-crayon="blue" aria-label="Crayón Azul Cobalto" title="Crayón Azul">
+          <svg viewBox="0 0 32 58" fill="none"><path d="M16 2 L26 18 L26 54 L6 54 L6 18 Z" fill="var(--crayon-blue)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" /><rect x="6" y="24" width="20" height="20" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="1.8" /><line x1="6" y1="31" x2="26" y2="31" stroke="var(--crayon-blue)" stroke-width="3" /></svg>
+        </button>
+        <button type="button" class="crayon-pick" data-pick-crayon="green" aria-label="Crayón Verde Menta" title="Crayón Verde">
+          <svg viewBox="0 0 32 58" fill="none"><path d="M16 2 L26 18 L26 54 L6 54 L6 18 Z" fill="var(--crayon-green)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" /><rect x="6" y="24" width="20" height="20" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="1.8" /><line x1="6" y1="31" x2="26" y2="31" stroke="var(--crayon-green)" stroke-width="3" /></svg>
+        </button>
+        <button type="button" class="crayon-pick" data-pick-crayon="orange" aria-label="Crayón Terracota" title="Crayón Terracota">
+          <svg viewBox="0 0 32 58" fill="none"><path d="M16 2 L26 18 L26 54 L6 54 L6 18 Z" fill="var(--crayon-orange)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round" /><rect x="6" y="24" width="20" height="20" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="1.8" /><line x1="6" y1="31" x2="26" y2="31" stroke="var(--crayon-orange)" stroke-width="3" /></svg>
+        </button>
+      </div>
+
+      <div class="crayon-tools">
+        <button type="button" class="crayon-tool-btn" id="toggle-drawing-btn" aria-pressed="false">
+          ✏️ Modo Garabato
+        </button>
+        <button type="button" class="crayon-tool-btn" id="undo-drawing-btn" title="Deshacer último trazo">
+          ↩ Deshacer
+        </button>
+        <button type="button" class="crayon-tool-btn" id="clear-drawing-btn" title="Borrar todos los garabatos">
+          🧹 Borrar
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="crayon-fab" id="crayon-fab" aria-expanded="false" aria-controls="crayon-panel" title="Abrir Caja de Crayones">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M5 23 L9 12 L17 20 L6 24 Z" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="2" stroke-linejoin="round" />
+        <path d="M9 12 L19 4 L25 10 L17 20 Z" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2" stroke-linejoin="round" />
+        <line x1="13" y1="9" x2="20" y2="16" stroke="var(--accent)" stroke-width="2.6" />
+      </svg>
+      <span class="crayon-fab-label">Caja de Crayones</span>
+    </button>
+  </aside>
+
+  <!-- =========================================================================
+       JAVASCRIPT LIMPIO, MODULAR Y COMENTADO
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       PERSONALIZA AQUÍ TUS DATOS DE PORTAFOLIO (UN SOLO LUGAR PARA EDITAR)
+       ========================================================================= */
+    const PORTFOLIO_DATA = {
+      name: "Steven",
+      brandPrefix: "Steven",
+      brandSuffix: ".dibuja",
+      greeting: "¡Hola! Soy Steven, pasa a mi cuaderno",
+      location: "📍 Disponible para proyectos & equipos remotos",
+      email: "hola@steven.dev",
+
+      /* Proyectos de ejemplo (edita títulos, enlaces y notas de diseño fácilmente) */
+      projects: [
+        {
+          id: "bosquejo-ai",
+          title: "BosquejoAI",
+          category: "ai",
+          categoryLabel: "IA + Diseño",
+          description: "Asistente visual que toma un garabato rápido en servilleta y propone componentes HTML/CSS accesibles respetando tu paleta de color.",
+          tags: ["Diseño UI", "Visión IA", "HTML/CSS", "Accesibilidad"],
+          demoUrl: "#proyectos",
+          repoUrl: "https://github.com/steven-ejemplo/bosquejo-ai",
+          designNote: "Diseñé una interfaz de doble hoja sin barras saturadas: a la izquierda dibujas libremente y a la derecha ves la tarjeta viva con controles mínimos de contraste y tipografía.",
+          techNote: "Conecta un prompt estructurado de visión multimodal para detectar jerarquía visual y generar tokens CSS semánticos listos para copiar.",
+          artType: "bosquejo"
+        },
+        {
+          id: "paleta-viva",
+          title: "PaletaViva",
+          category: "design",
+          categoryLabel: "Diseño UI/UX",
+          description: "Explorador artesanal de combinaciones de color y pares tipográficos con verificación de contraste WCAG en tiempo real sobre tarjetas reales.",
+          tags: ["UI Systems", "Tipografía", "Color HSL", "JavaScript"],
+          demoUrl: "#proyectos",
+          repoUrl: "https://github.com/steven-ejemplo/paleta-viva",
+          designNote: "En lugar de mostrar 5 rectángulos planos, cada paleta se previsualiza instantáneamente sobre botones, titulares y notas para sentir el equilibrio real.",
+          techNote: "Calcula luminancia relativa en cliente a 60fps para alertar si algún par baja de 4.5:1 y exporta variables CSS listas para pegar.",
+          artType: "paleta"
+        },
+        {
+          id: "notamente",
+          title: "NotaMente",
+          category: "ai",
+          categoryLabel: "IA + Web",
+          description: "Cuaderno de estudio visual que transforma apuntes largos en mapas mentales dibujados a mano y tarjetas de repaso interactivas.",
+          tags: ["IA Generativa", "SVG Dinámico", "UX Research", "Frontend"],
+          demoUrl: "#proyectos",
+          repoUrl: "https://github.com/steven-ejemplo/notamente",
+          designNote: "Prioricé la calma cognitiva: estética de papel cálido, máximo 4 ramas visibles a la vez y resaltador tipo marcador para ideas clave.",
+          techNote: "Resume el texto en un árbol JSON ligero y dibuja las conexiones curvas en SVG con animaciones suaves al expandir cada concepto.",
+          artType: "notamente"
+        },
+        {
+          id: "microritmo",
+          title: "MicroRitmo",
+          category: "lab",
+          categoryLabel: "Experimentos",
+          description: "Pequeña colección abierta de microinteracciones CSS y SVG (botones táctiles, switches ilustrados y cursores juguetones) sin librerías externas.",
+          tags: ["Microinteracciones", "Animación SVG", "CSS Vanilla", "Open Source"],
+          demoUrl: "#proyectos",
+          repoUrl: "https://github.com/steven-ejemplo/microritmo",
+          designNote: "Cada componente busca transmitir peso físico y personalidad sin distraer, respetando siempre la preferencia de movimiento reducido.",
+          techNote: "Implementado con curvas cubic-bezier personalizadas, stroke-dashoffset y cero dependencias para mantener paquetes ultraligeros.",
+          artType: "microritmo"
+        }
+      ],
+
+      /* Habilidades agrupadas (Diseño UI/UX es el pilar protagonista) */
+      skillGroups: [
+        {
+          title: "Diseño UI/UX",
+          badge: "★ Mi pasión principal",
+          featured: true,
+          colorVar: "var(--crayon-coral)",
+          icon: "design",
+          skills: [
+            { name: "Diseño de Interfaces (UI)", level: 92, label: "Fuerte", note: "Sistemas de color, jerarquía visual, espaciado y componentes con personalidad." },
+            { name: "Prototipado & Figma", level: 88, label: "Avanzado", note: "Wireframes rápidos, auto-layout, variantes y prototipos interactivos listos para probar." },
+            { name: "Microinteracciones & Motion", level: 86, label: "Avanzado", note: "Animaciones con propósito que guían la mirada y hacen memorable cada clic." },
+            { name: "Ilustración SVG & Visuales", level: 82, label: "Sólido", note: "Íconos artesanales, garabatos vectoriales y texturas ligeras sin imágenes pesadas." }
+          ]
+        },
+        {
+          title: "Programación Web",
+          badge: "Del boceto al navegador",
+          featured: false,
+          colorVar: "var(--crayon-blue)",
+          icon: "code",
+          skills: [
+            { name: "HTML5 Semántico & A11y", level: 90, label: "Fuerte", note: "Estructura limpia, navegación por teclado y buen contraste en claro y oscuro." },
+            { name: "CSS Moderno & Responsive", level: 88, label: "Avanzado", note: "Grid, Flexbox, custom properties, clamp() y layouts que brillan en celular." },
+            { name: "JavaScript (ES6+)", level: 78, label: "En crecimiento", note: "DOM interactivo, IntersectionObserver, Canvas, fetch y lógica modular limpia." },
+            { name: "Git, GitHub & Buenas Prácticas", level: 74, label: "Práctico", note: "Flujo con ramas, commits claros y documentación ordenada para trabajar en equipo." }
+          ]
+        },
+        {
+          title: "IA & Flujo Creativo",
+          badge: "Curiosidad + Experimentación",
+          featured: false,
+          colorVar: "var(--crayon-green)",
+          icon: "ai",
+          skills: [
+            { name: "Prompt Design & Flujos IA", level: 84, label: "Sólido", note: "Estructuro prompts iterativos para ideación UX, microcopy y prototipos rápidos." },
+            { name: "Integración de APIs de IA", level: 72, label: "Junior+", note: "Consumo de modelos de texto/visión desde apps web con foco en buena UX de espera." },
+            { name: "Python básico para IA", level: 68, label: "Aprendiendo", note: "Scripts para experimentar con automatizaciones, datos y pruebas de modelos." },
+            { name: "Pensamiento de Producto", level: 82, label: "Sólido", note: "Conectar necesidades reales de personas con soluciones simples y bien diseñadas." }
+          ]
+        }
+      ],
+
+      /* Enlaces sociales (actualiza LinkedIn, Dribbble y Behance con tus URLs reales) */
+      socials: [
+        { name: "GitHub", handle: "@stevenaov", url: "https://github.com/stevenaov", icon: "github" },
+        { name: "LinkedIn", handle: "/in/steven", url: "https://linkedin.com/in/steven-ejemplo", icon: "linkedin" },
+        { name: "Dribbble", handle: "@steven.ui", url: "https://dribbble.com/steven-ejemplo", icon: "dribbble" },
+        { name: "Behance", handle: "steven.dibuja", url: "https://behance.net/steven-ejemplo", icon: "behance" }
+      ]
+    };
+
+    /* =========================================================================
+       1. GENERADOR PROCEDURAL DE PAPEL ARRUGADO REALISTA (LIGHT & DARK)
+       Se ejecuta una sola vez y guarda las texturas en caché para mantener 60fps.
+       ========================================================================= */
+    const PaperTextureEngine = (() => {
+      const cache = {};
+
+      // Generador pseudoaleatorio determinista para arrugas consistentes
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function buildTexture(theme) {
+        if (cache[theme]) return cache[theme];
+        const size = 640;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const rand = mulberry32(theme === "dark" ? 9021 : 4049);
+
+        // 1) Color base del papel
+        ctx.fillStyle = theme === "dark" ? "#1c1a18" : "#faf5e8";
+        ctx.fillRect(0, 0, size, size);
+
+        // 2) Bolsas suaves de sombra y luz envueltas en los bordes (100% seamless)
+        for (let i = 0; i < 38; i++) {
+          const cx = rand() * size;
+          const cy = rand() * size;
+          const rx = 55 + rand() * 135;
+          const isHighlight = rand() > 0.48;
+
+          for (const ox of [-size, 0, size]) {
+            for (const oy of [-size, 0, size]) {
+              const x = cx + ox;
+              const y = cy + oy;
+              if (x + rx < 0 || x - rx > size || y + rx < 0 || y - rx > size) continue;
+              const g = ctx.createRadialGradient(x, y, 4, x, y, rx);
+              if (theme === "dark") {
+                g.addColorStop(0, isHighlight ? "rgba(255,244,228,0.032)" : "rgba(0,0,0,0.11)");
+                g.addColorStop(1, "rgba(0,0,0,0)");
+              } else {
+                g.addColorStop(0, isHighlight ? "rgba(255,255,255,0.34)" : "rgba(138,112,78,0.072)");
+                g.addColorStop(1, "rgba(255,255,255,0)");
+              }
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(x, y, rx, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        // 2b) Pliegues orgánicos curvos envueltos en los bordes (sin costuras)
+        for (let i = 0; i < 22; i++) {
+          const x1 = rand() * size;
+          const y1 = rand() * size;
+          const angle = rand() * Math.PI * 2;
+          const len = 85 + rand() * 190;
+          const x2 = x1 + Math.cos(angle) * len;
+          const y2 = y1 + Math.sin(angle) * len;
+          const mx = (x1 + x2) / 2 + (rand() - 0.5) * 34;
+          const my = (y1 + y2) / 2 + (rand() - 0.5) * 34;
+          const darkW = 1.5 + rand() * 2;
+          const lightW = 1.1 + rand() * 1.3;
+
+          for (const ox of [-size, 0, size]) {
+            for (const oy of [-size, 0, size]) {
+              if (
+                Math.max(x1, x2) + ox < -20 || Math.min(x1, x2) + ox > size + 20 ||
+                Math.max(y1, y2) + oy < -20 || Math.min(y1, y2) + oy > size + 20
+              ) continue;
+
+              // Lado en sombra del pliegue
+              ctx.beginPath();
+              ctx.moveTo(x1 + ox, y1 + oy);
+              ctx.quadraticCurveTo(mx + ox, my + oy, x2 + ox, y2 + oy);
+              ctx.strokeStyle = theme === "dark" ? "rgba(0,0,0,0.2)" : "rgba(126,101,69,0.09)";
+              ctx.lineWidth = darkW;
+              ctx.lineCap = "round";
+              ctx.stroke();
+
+              // Cresta iluminada justo al lado del pliegue
+              ctx.beginPath();
+              ctx.moveTo(x1 + ox + 1.5, y1 + oy + 1.8);
+              ctx.quadraticCurveTo(mx + ox + 1.5, my + oy + 1.8, x2 + ox + 1.5, y2 + oy + 1.8);
+              ctx.strokeStyle = theme === "dark" ? "rgba(255,246,232,0.042)" : "rgba(255,255,255,0.4)";
+              ctx.lineWidth = lightW;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 3) Grano fino y fibras diminutas de algodón en el papel
+        const speckleCount = 2800;
+        for (let i = 0; i < speckleCount; i++) {
+          const x = rand() * size;
+          const y = rand() * size;
+          const r = rand() * 1.15;
+          const isLight = rand() > 0.52;
+          ctx.fillStyle = theme === "dark"
+            ? (isLight ? "rgba(255,246,232,0.035)" : "rgba(0,0,0,0.08)")
+            : (isLight ? "rgba(255,255,255,0.25)" : "rgba(105,86,62,0.055)");
+          ctx.fillRect(x, y, r, r);
+        }
+
+        for (let i = 0; i < 160; i++) {
+          const x = rand() * size;
+          const y = rand() * size;
+          const len = 4 + rand() * 10;
+          const ang = rand() * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.quadraticCurveTo(x + Math.cos(ang) * len * 0.5, y + Math.sin(ang) * len * 0.5 + 2, x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+          ctx.strokeStyle = theme === "dark" ? "rgba(255,242,225,0.04)" : "rgba(122,98,70,0.065)";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+
+        const url = `url("${canvas.toDataURL("image/png")}")`;
+        cache[theme] = url;
+        return url;
+      }
+
+      return {
+        apply(theme) {
+          try {
+            const url = buildTexture(theme);
+            document.documentElement.style.setProperty("--paper-texture-url", url);
+          } catch (_) {
+            // Mantiene el SVG de respaldo si el navegador restringe canvas
+          }
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. ILUSTRACIONES SVG ORIGINALES PARA PROYECTOS, WIREFRAMES E ÍCONOS
+       ========================================================================= */
+    function getProjectIllustrationSVG(type) {
+      const artworks = {
+        bosquejo: `
+          <svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+            <rect width="360" height="225" fill="var(--paper-note)" />
+            <g filter="url(#crayon-soft)">
+              <!-- Garabato rápido a la izquierda -->
+              <rect x="20" y="28" width="124" height="168" rx="10" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.4" transform="rotate(-3 82 112)" />
+              <path d="M40 58 Q 78 52 118 60 M40 82 L120 82 L116 126 L44 128 Z M46 148 Q 84 144 114 150 M46 164 Q 76 162 100 166" stroke="var(--ink-muted)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Flecha mágica de IA en el centro -->
+              <path d="M150 112 Q 180 86 206 112" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M198 102 L210 113 L197 122" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M178 64 L182 75 L193 78 L182 82 L178 93 L174 82 L163 78 L174 75 Z" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.8" />
+              <!-- Componente UI limpio a la derecha -->
+              <rect x="218" y="28" width="124" height="168" rx="12" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.6" transform="rotate(2 280 112)" />
+              <rect x="234" y="46" width="92" height="58" rx="8" fill="var(--crayon-blue)" opacity="0.28" stroke="var(--ink-border)" stroke-width="2" />
+              <circle cx="256" cy="74" r="11" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.8" />
+              <path d="M276 68 L314 68 M276 82 L306 82" stroke="var(--ink-border)" stroke-width="2.4" stroke-linecap="round" />
+              <rect x="234" y="118" width="92" height="22" rx="8" fill="var(--crayon-green)" opacity="0.45" stroke="var(--ink-border)" stroke-width="2" />
+              <rect x="234" y="150" width="62" height="24" rx="12" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="2" />
+            </g>
+          </svg>
+        `,
+        paleta: `
+          <svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+            <rect width="360" height="225" fill="var(--paper-note-blue)" />
+            <g filter="url(#crayon-soft)">
+              <!-- Abanico de muestras de crayón -->
+              <g transform="translate(54, 42) rotate(-14)">
+                <rect width="74" height="136" rx="10" fill="var(--crayon-coral)" stroke="var(--ink-border)" stroke-width="2.5" />
+                <rect x="0" y="96" width="74" height="40" rx="6" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2" />
+                <text x="37" y="121" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--ink-primary)">Coral</text>
+              </g>
+              <g transform="translate(116, 30) rotate(-3)">
+                <rect width="74" height="142" rx="10" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="2.5" />
+                <rect x="0" y="102" width="74" height="40" rx="6" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2" />
+                <text x="37" y="127" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--ink-primary)">Girasol</text>
+              </g>
+              <g transform="translate(182, 36) rotate(9)">
+                <rect width="74" height="140" rx="10" fill="var(--crayon-green)" stroke="var(--ink-border)" stroke-width="2.5" />
+                <rect x="0" y="100" width="74" height="40" rx="6" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2" />
+                <text x="37" y="125" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--ink-primary)">Menta</text>
+              </g>
+              <!-- Insignia AAA de contraste y muestra tipográfica Aa -->
+              <rect x="242" y="120" width="96" height="78" rx="12" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.5" transform="rotate(-4 290 159)" />
+              <text x="288" y="160" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="34" fill="var(--ink-primary)">Aa</text>
+              <text x="290" y="184" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--crayon-green-text)">WCAG AAA ✓</text>
+            </g>
+          </svg>
+        `,
+        notamente: `
+          <svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+            <rect width="360" height="225" fill="var(--paper-note-alt)" />
+            <g filter="url(#crayon-soft)">
+              <!-- Conexiones curvas del mapa mental -->
+              <path d="M180 112 Q 118 68 80 74" stroke="var(--crayon-coral)" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M180 112 Q 114 148 82 162" stroke="var(--crayon-blue)" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M180 112 Q 246 66 284 74" stroke="var(--crayon-green)" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M180 112 Q 242 152 280 162" stroke="var(--crayon-orange)" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Nodo central -->
+              <ellipse cx="180" cy="112" rx="54" ry="34" fill="var(--paper-note)" stroke="var(--ink-border)" stroke-width="2.8" />
+              <text x="180" y="118" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="22" fill="var(--ink-primary)">Idea IA</text>
+              <!-- Nodos satélite -->
+              <rect x="26" y="50" width="90" height="40" rx="14" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.2" />
+              <text x="71" y="75" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="15" fill="var(--ink-primary)">Resumen</text>
+
+              <rect x="24" y="142" width="96" height="40" rx="14" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.2" />
+              <text x="72" y="167" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="15" fill="var(--ink-primary)">Flashcards</text>
+
+              <rect x="246" y="50" width="92" height="40" rx="14" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.2" />
+              <text x="292" y="75" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="15" fill="var(--ink-primary)">Conexiones</text>
+
+              <rect x="244" y="142" width="94" height="40" rx="14" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.2" />
+              <text x="291" y="167" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="15" fill="var(--ink-primary)">Quiz rápido</text>
+            </g>
+          </svg>
+        `,
+        microritmo: `
+          <svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+            <rect width="360" height="225" fill="var(--paper-elevated)" />
+            <g filter="url(#crayon-soft)">
+              <!-- Curva elástica de animación -->
+              <path d="M36 174 C 92 174, 108 42, 168 62 C 216 78, 224 128, 322 108" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7" />
+              <!-- Botón interactivo rebotando -->
+              <rect x="64" y="64" width="118" height="48" rx="22" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="2.6" transform="rotate(-6 123 88)" />
+              <text x="123" y="95" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="22" fill="#231f20" transform="rotate(-6 123 88)">¡Click!</text>
+              <!-- Puntero de mano / flecha con chispas -->
+              <path d="M168 104 L182 146 L192 132 L208 142 L214 134 L198 122 L210 112 Z" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M150 48 L154 34 M186 56 L198 44 M200 84 L214 82" stroke="var(--crayon-blue)" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Switch animado -->
+              <rect x="234" y="142" width="84" height="42" rx="21" fill="var(--crayon-green)" stroke="var(--ink-border)" stroke-width="2.5" />
+              <circle cx="294" cy="163" r="14" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.4" />
+            </g>
+          </svg>
+        `
+      };
+      return artworks[type] || artworks.bosquejo;
+    }
+
+    function getProjectWireframeSVG(project) {
+      return `
+        <svg viewBox="0 0 600 220" fill="none" aria-label="Boceto wireframe del proceso de diseño de ${project.title}">
+          <g filter="url(#crayon-soft)">
+            <!-- Paso 1: Garabato de estructura -->
+            <rect x="18" y="24" width="154" height="168" rx="10" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.2" />
+            <text x="95" y="16" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--ink-muted)">1. Wireframe lápiz</text>
+            <path d="M32 48 L158 48 M32 68 L158 68 L158 118 L32 118 Z M32 68 L158 118 M158 68 L32 118 M34 140 L124 140 M34 158 L100 158" stroke="var(--ink-muted)" stroke-width="2" stroke-dasharray="5 4" />
+
+            <!-- Flecha 1 -> 2 -->
+            <path d="M180 108 Q 198 94 214 108 M206 100 L216 108 L206 116" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Paso 2: Flujo de diseño + IA -->
+            <rect x="224" y="24" width="154" height="168" rx="10" fill="var(--paper-note)" stroke="var(--ink-border)" stroke-width="2.4" />
+            <text x="301" y="16" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--accent-text)">2. Sistema &amp; Ritmo</text>
+            <rect x="240" y="42" width="122" height="30" rx="8" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="1.8" />
+            <circle cx="258" cy="57" r="7" fill="var(--crayon-coral)" />
+            <circle cx="278" cy="57" r="7" fill="var(--crayon-yellow)" />
+            <circle cx="298" cy="57" r="7" fill="var(--crayon-green)" />
+            <circle cx="318" cy="57" r="7" fill="var(--crayon-blue)" />
+            <rect x="240" y="84" width="56" height="52" rx="8" fill="var(--paper-note-blue)" stroke="var(--ink-border)" stroke-width="1.8" />
+            <rect x="306" y="84" width="56" height="52" rx="8" fill="var(--paper-note-alt)" stroke="var(--ink-border)" stroke-width="1.8" />
+            <path d="M242 156 Q 302 150 360 156 M242 172 Q 290 168 332 172" stroke="var(--ink-border)" stroke-width="2.4" stroke-linecap="round" />
+
+            <!-- Flecha 2 -> 3 -->
+            <path d="M386 108 Q 404 122 420 108 M412 100 L422 108 L412 116" stroke="var(--crayon-green)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Paso 3: Interfaz viva -->
+            <rect x="430" y="24" width="154" height="168" rx="12" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.6" />
+            <text x="507" y="16" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="14" fill="var(--crayon-green-text)">3. Producto vivo</text>
+            <rect x="444" y="42" width="126" height="72" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+            <text x="507" y="84" text-anchor="middle" font-family="Caveat Brush, cursive" font-size="22" fill="var(--ink-primary)">${project.title}</text>
+            <rect x="446" y="128" width="84" height="24" rx="12" fill="var(--accent)" stroke="var(--ink-border)" stroke-width="1.8" />
+            <path d="M542 132 L546 140 L555 142 L547 146 L544 155 L540 146 L532 142 L540 140 Z" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.4" />
+            <text x="507" y="177" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="13" fill="var(--ink-secondary)">100% Responsive &amp; A11y</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function getSkillGroupIcon(type) {
+      if (type === "design") {
+        return `<svg class="skill-group-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true"><g filter="url(#crayon-soft)"><path d="M9 32 L14 18 L28 30 L10 34 Z" fill="var(--crayon-coral)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 18 L26 6 L36 16 L28 30 Z" fill="var(--paper-card)" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round"/><line x1="19" y1="13" x2="29" y2="23" stroke="var(--crayon-coral)" stroke-width="3"/></g></svg>`;
+      }
+      if (type === "code") {
+        return `<svg class="skill-group-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true"><g filter="url(#crayon-soft)"><path d="M15 12 L6 21 L15 30 M27 12 L36 21 L27 30 M24 8 L18 34" stroke="var(--crayon-blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+      }
+      return `<svg class="skill-group-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true"><g filter="url(#crayon-soft)"><path d="M21 5 L25 16 L36 20 L25 24 L21 35 L17 24 L6 20 L17 16 Z" fill="var(--crayon-green)" opacity="0.55" stroke="var(--ink-border)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="33" cy="9" r="3" fill="var(--crayon-yellow)" stroke="var(--ink-border)" stroke-width="1.5"/></g></svg>`;
+    }
+
+    function getSocialIcon(icon) {
+      const icons = {
+        github: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19 C4.5 20.3 4.5 16.5 3 16 M15 21 V17.5 C15 16.3 14.6 15.5 14 15 C17 14.7 20 13.5 20 8.5 C20 7.2 19.5 6 18.6 5.1 C18.9 4.2 18.9 3 18.4 2 C18.4 2 17.3 1.7 15 3.2 C13.1 2.7 10.9 2.7 9 3.2 C6.7 1.7 5.6 2 5.6 2 C5.1 3 5.1 4.2 5.4 5.1 C4.5 6 4 7.2 4 8.5 C4 13.5 7 14.7 10 15 C9.4 15.5 9 16.3 9 17.5 V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        linkedin: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/><path d="M8 11 V16 M8 8 V8.2 M12 16 V11 C12 9.8 13.2 9.5 14.4 9.8 C15.4 10 16 10.8 16 12 V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        dribbble: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8.5 3.7 C12 7.8 14.5 12.2 16 20 M3.5 10.5 C9.2 10.6 14.2 9.6 18.6 6.2 M5.4 18.2 C9.2 13.8 14.5 12.5 20.8 13.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+        behance: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7 H9 C10.6 7 11.5 7.9 11.5 9.2 C11.5 10.3 10.8 11.1 9.8 11.4 C11 11.8 11.8 12.7 11.8 14.1 C11.8 15.8 10.6 16.8 8.8 16.8 H3 Z M3 11.6 H9 M14.8 9 H19.5 M14.2 13.6 H20.8 C20.8 11.6 19.4 10.4 17.5 10.4 C15.6 10.4 14.2 11.8 14.2 13.8 C14.2 15.8 15.6 17 17.7 17 C19.1 17 20 16.5 20.5 15.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      };
+      return icons[icon] || icons.github;
+    }
+
+    /* =========================================================================
+       3. RENDERIZADO DE DATOS (PROYECTOS, HABILIDADES, REDES)
+       ========================================================================= */
+    function renderPortfolioContent() {
+      // Datos básicos
+      document.getElementById("brand-name").innerHTML = `${PORTFOLIO_DATA.brandPrefix}<span class="brand-dot">${PORTFOLIO_DATA.brandSuffix}</span>`;
+      document.getElementById("hero-greeting").textContent = PORTFOLIO_DATA.greeting;
+      document.getElementById("about-location").textContent = PORTFOLIO_DATA.location;
+      document.getElementById("direct-email").textContent = PORTFOLIO_DATA.email;
+
+      // Renderizar Proyectos
+      const projectsGrid = document.getElementById("projects-grid");
+      projectsGrid.innerHTML = PORTFOLIO_DATA.projects.map((p, idx) => `
+        <article class="project-card reveal" data-category="${p.category}" style="--delay: ${idx * 90}ms;">
+          <span class="washi-tape" aria-hidden="true"></span>
+          <div class="project-thumb">
+            ${getProjectIllustrationSVG(p.artType)}
+            <span class="project-category-stamp">${p.categoryLabel}</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">${p.title}</h3>
+            <p class="project-desc">${p.description}</p>
+            <ul class="project-tags">
+              ${p.tags.map((t) => `<li class="project-tag">${t}</li>`).join("")}
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="crayon-btn crayon-btn--sm" data-open-modal="${p.id}">
+                ✏️ Ver boceto
+              </button>
+              <a href="${p.demoUrl}" class="project-link-text" aria-label="Ver demostración de ${p.title}">
+                Demo ↗
+              </a>
+              <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-link-text" aria-label="Ver código de ${p.title} en GitHub">
+                Código ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Renderizar Habilidades con trazos de crayón SVG auto-dibujables
+      const skillsLayout = document.getElementById("skills-layout");
+      skillsLayout.innerHTML = PORTFOLIO_DATA.skillGroups.map((group, gIdx) => `
+        <div class="sketch-card skill-group ${group.featured ? "skill-group--featured" : ""} reveal" style="--delay: ${gIdx * 100}ms;">
+          <div class="skill-group-header">
+            ${getSkillGroupIcon(group.icon)}
+            <div>
+              <h3>${group.title}</h3>
+              <span class="skill-group-badge">${group.badge}</span>
+            </div>
+          </div>
+          <ul class="skill-list">
+            ${group.skills.map((skill, sIdx) => {
+              const endX = Math.round(12 + (skill.level / 100) * 198);
+              const midX = Math.round(endX / 2);
+              const waveY = sIdx % 2 === 0 ? 6.5 : 10.5;
+              return `
+                <li class="skill-item" tabindex="0" role="button" aria-expanded="false">
+                  <div class="skill-top">
+                    <span class="skill-name">${skill.name}</span>
+                    <span class="skill-level-label">${skill.label}</span>
+                  </div>
+                  <svg class="skill-crayon-bar" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="bar-track" d="M8 9 Q 110 7 212 9" />
+                    <path class="bar-fill" data-draw style="--draw-delay: ${0.15 + sIdx * 0.12}s; --draw-duration: 1.05s;" d="M8 9 Q ${midX} ${waveY} ${endX} 9" stroke="${group.colorVar}" filter="url(#crayon-rough)" />
+                  </svg>
+                  <p class="skill-margin-tip">↳ ${skill.note}</p>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      // Renderizar Redes Sociales
+      const socialList = document.getElementById("social-list");
+      socialList.innerHTML = PORTFOLIO_DATA.socials.map((s) => `
+        <li>
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="social-link">
+            ${getSocialIcon(s.icon)}
+            <span><strong>${s.name}</strong><br><small style="color:var(--ink-muted); font-size:0.86rem;">${s.handle}</small></span>
+          </a>
+        </li>
+      `).join("");
+    }
+
+    /* =========================================================================
+       4. MOTOR DE TEMA CLARO / OSCURO (CLARO POR DEFECTO + PERSISTENCIA)
+       ========================================================================= */
+    function initThemeManager() {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+      const metaTheme = document.getElementById("meta-theme-color");
+
+      const savedTheme = localStorage.getItem("steven-portfolio-theme");
+      // Por defecto siempre es claro según preferencia del usuario
+      const initialTheme = savedTheme === "dark" ? "dark" : "light";
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggleBtn.setAttribute(
+          "aria-label",
+          theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
+        );
+        metaTheme.setAttribute("content", theme === "dark" ? "#1c1a18" : "#faf5e8");
+        PaperTextureEngine.apply(theme);
+      }
+
+      applyTheme(initialTheme);
+
+      toggleBtn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("steven-portfolio-theme", next);
+      });
+    }
+
+    /* =========================================================================
+       5. MOTOR DE ANIMACIONES DE ENTRADA Y TRAZOS SVG AUTO-DIBUJABLES
+       ========================================================================= */
+    function prepareDrawablePaths(scope = document) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const paths = scope.querySelectorAll("[data-draw]");
+      paths.forEach((path) => {
+        try {
+          const length = path.getTotalLength();
+          path.style.strokeDasharray = `${length + 2}`;
+          path.style.strokeDashoffset = reducedMotion ? "0" : `${length + 2}`;
+          path.dataset.pathLength = String(length + 2);
+        } catch (_) {
+          // Ignorar elementos sin geometría medible
+        }
+      });
+    }
+
+    function initScrollReveals() {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+      const drawEls = Array.from(document.querySelectorAll("[data-draw]"));
+
+      if (reducedMotion) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+        drawEls.forEach((p) => (p.style.strokeDashoffset = "0"));
+        return;
+      }
+
+      const pendingReveal = new Set(revealEls);
+      const pendingDraw = new Set(drawEls);
+
+      function revealElement(el) {
+        el.classList.add("is-visible");
+        pendingReveal.delete(el);
+      }
+
+      function drawElement(el) {
+        el.style.strokeDashoffset = "0";
+        pendingDraw.delete(el);
+      }
+
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealElement(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      const drawObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              drawElement(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
+      );
+
+      drawEls.forEach((el) => drawObserver.observe(el));
+
+      // Revelar también cualquier elemento que el usuario haya pasado en un salto rápido de scroll
+      function sweepPassedElements() {
+        const cutoff = window.innerHeight * 0.96;
+        pendingReveal.forEach((el) => {
+          if (el.getBoundingClientRect().top <= cutoff) {
+            revealElement(el);
+            revealObserver.unobserve(el);
+          }
+        });
+        pendingDraw.forEach((el) => {
+          if (el.getBoundingClientRect().top <= cutoff) {
+            drawElement(el);
+            drawObserver.unobserve(el);
+          }
+        });
+      }
+
+      let sweepScheduled = false;
+      window.addEventListener("scroll", () => {
+        if (!sweepScheduled && (pendingReveal.size > 0 || pendingDraw.size > 0)) {
+          sweepScheduled = true;
+          requestAnimationFrame(() => {
+            sweepPassedElements();
+            sweepScheduled = false;
+          });
+        }
+      }, { passive: true });
+
+      sweepPassedElements();
+    }
+
+    /* =========================================================================
+       6. HILO DE CRAYÓN LIGADO AL SCROLL + PARALLAX SUAVE (60FPS)
+       ========================================================================= */
+    function initScrollThreadAndParallax() {
+      const svg = document.getElementById("scroll-thread-svg");
+      const ghostPath = document.getElementById("scroll-thread-ghost");
+      const activePath = document.getElementById("scroll-thread-active");
+      const crayonTip = document.getElementById("scroll-crayon-tip");
+      const creases = document.querySelector(".paper-creases");
+      const marginDoodles = document.querySelectorAll("[data-parallax]");
+      const header = document.getElementById("site-header");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let totalLen = 0;
+
+      // Construir un trazo orgánico que serpentea suavemente entre todas las secciones
+      function rebuildThreadPath() {
+        const w = document.documentElement.clientWidth;
+        const h = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+        let d = "";
+        if (w < 780) {
+          // En celular, el hilo acompaña sutilmente el margen derecho sin cruzar el texto
+          const edgeX = w - 10;
+          d = `M ${edgeX} 86`;
+          const step = 280;
+          for (let y = 86 + step; y < h - 80; y += step) {
+            const wave = ((y / step) % 2 === 0) ? -7 : 4;
+            d += ` Q ${edgeX + wave} ${y - step * 0.5}, ${edgeX} ${y}`;
+          }
+          d += ` L ${edgeX} ${h - 56}`;
+        } else {
+          const leftX = Math.max(22, (w - 1120) / 2 - 22);
+          const rightX = w - leftX;
+          const sections = Array.from(document.querySelectorAll("main > section"));
+          d = `M ${rightX} 95`;
+
+          sections.forEach((sec, idx) => {
+            const top = sec.offsetTop + 90;
+            const mid = sec.offsetTop + sec.offsetHeight * 0.55;
+            const targetX = idx % 2 === 0 ? leftX : rightX;
+            const prevX = idx % 2 === 0 ? rightX : leftX;
+            const ctrlX1 = prevX + (targetX - prevX) * 0.15;
+            const ctrlX2 = targetX + (prevX - targetX) * 0.12;
+
+            d += ` C ${ctrlX1} ${top - 80}, ${ctrlX2} ${top + 40}, ${targetX} ${mid}`;
+
+            // Pequeño bucle dibujado a mano en escritorios
+            if (w >= 900 && idx < sections.length - 1) {
+              const loopDir = targetX === leftX ? 1 : -1;
+              d += ` C ${targetX + 34 * loopDir} ${mid + 36}, ${targetX + 34 * loopDir} ${mid - 26}, ${targetX + 4 * loopDir} ${mid + 12}`;
+            }
+          });
+
+          d += ` Q ${w * 0.5} ${h - 140}, ${w * 0.5} ${h - 56}`;
+        }
+
+        ghostPath.setAttribute("d", d);
+        activePath.setAttribute("d", d);
+
+        try {
+          totalLen = activePath.getTotalLength();
+          activePath.style.strokeDasharray = `${totalLen}`;
+          updateScrollEffects();
+        } catch (_) {
+          totalLen = 0;
+        }
+      }
+
+      let ticking = false;
+      function updateScrollEffects() {
+        const scrollY = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+        header.classList.toggle("is-scrolled", scrollY > 18);
+
+        // Actualizar longitud dibujada del hilo SVG + posición de la punta de crayón
+        if (totalLen > 0) {
+          const drawn = reducedMotion ? totalLen : totalLen * Math.min(1, progress * 1.04 + 0.03);
+          activePath.style.strokeDashoffset = `${Math.max(0, totalLen - drawn)}`;
+
+          if (!reducedMotion && scrollY > 24 && progress < 0.99) {
+            try {
+              const pt = activePath.getPointAtLength(drawn);
+              const prevPt = activePath.getPointAtLength(Math.max(0, drawn - 6));
+              const angle = Math.atan2(pt.y - prevPt.y, pt.x - prevPt.x) * (180 / Math.PI);
+              crayonTip.setAttribute("transform", `translate(${pt.x}, ${pt.y}) rotate(${angle})`);
+              crayonTip.setAttribute("opacity", "0.92");
+            } catch (_) {
+              crayonTip.setAttribute("opacity", "0");
+            }
+          } else {
+            crayonTip.setAttribute("opacity", "0");
+          }
+        }
+
+        // Parallax suave en pliegues de papel y garabatos de margen
+        if (!reducedMotion && window.innerWidth >= 780) {
+          creases.style.transform = `translate3d(0, ${-scrollY * 0.035}px, 0)`;
+          marginDoodles.forEach((el) => {
+            const speed = parseFloat(el.dataset.parallax || "0.1");
+            el.style.transform = `translate3d(0, ${scrollY * speed * 0.35}px, 0)`;
+          });
+        }
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            updateScrollEffects();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        rebuildThreadPath();
+      });
+
+      // Recalcular si cambian alturas (por ejemplo al filtrar proyectos)
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => rebuildThreadPath());
+        ro.observe(document.body);
+      }
+
+      rebuildThreadPath();
+
+      // Parallax sutil con cursor sobre las capas de la ilustración Hero
+      const heroArt = document.getElementById("hero-art-wrap");
+      if (heroArt && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+        const layers = heroArt.querySelectorAll(".parallax-layer");
+        heroArt.addEventListener("pointermove", (e) => {
+          const rect = heroArt.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          layers.forEach((layer) => {
+            const depth = parseFloat(layer.dataset.depth || "14");
+            layer.style.transform = `translate3d(${nx * depth}px, ${ny * depth}px, 0)`;
+          });
+        });
+
+        heroArt.addEventListener("pointerleave", () => {
+          layers.forEach((layer) => {
+            layer.style.transform = "translate3d(0, 0, 0)";
+          });
+        });
+      }
+    }
+
+    /* =========================================================================
+       7. NAVEGACIÓN ACTIVA + MENÚ MÓVIL ACCESIBLE
+       ========================================================================= */
+    function initNavigation() {
+      const desktopLinks = document.querySelectorAll(".nav-link");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+      const menuToggle = document.getElementById("menu-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+
+      function setMenuOpen(isOpen) {
+        drawer.classList.toggle("is-open", isOpen);
+        drawer.setAttribute("aria-hidden", String(!isOpen));
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+      }
+
+      menuToggle.addEventListener("click", () => {
+        setMenuOpen(!drawer.classList.contains("is-open"));
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      // Resaltar sección activa según posición del scroll
+      const sections = document.querySelectorAll("main > section[id]");
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = `#${entry.target.id}`;
+              desktopLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === id));
+              mobileLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === id));
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+
+      sections.forEach((s) => navObserver.observe(s));
+    }
+
+    /* =========================================================================
+       8. INTERACCIONES: FILTROS, MODAL DE BOCETO Y NOTAS EN HABILIDADES
+       ========================================================================= */
+    function initProjectsAndSkillsInteractions() {
+      // Filtros de proyectos
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".project-card");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = btn.dataset.filter;
+          filterButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+
+          cards.forEach((card) => {
+            const match = selected === "all" || card.dataset.category === selected;
+            card.classList.toggle("is-hidden", !match);
+            if (match) card.classList.add("is-visible");
+          });
+        });
+      });
+
+      // Modal "Ver boceto"
+      const modal = document.getElementById("project-modal");
+      const closeBtn = document.getElementById("modal-close");
+      let lastTrigger = null;
+
+      function openModal(projectId, trigger) {
+        const project = PORTFOLIO_DATA.projects.find((p) => p.id === projectId);
+        if (!project) return;
+        lastTrigger = trigger;
+
+        document.getElementById("modal-category").textContent = `Proceso de diseño · ${project.categoryLabel}`;
+        document.getElementById("modal-title").textContent = project.title;
+        document.getElementById("modal-summary").textContent = project.description;
+        document.getElementById("modal-wireframe").innerHTML = getProjectWireframeSVG(project);
+        document.getElementById("modal-design-note").textContent = project.designNote;
+        document.getElementById("modal-tech-note").textContent = project.techNote;
+        document.getElementById("modal-links").innerHTML = `
+          <a href="${project.demoUrl}" class="crayon-btn crayon-btn--primary crayon-btn--sm">Ver demo ↗</a>
+          <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="crayon-btn crayon-btn--sm">Ver repositorio ↗</a>
+        `;
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      document.getElementById("projects-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-open-modal]");
+        if (btn) openModal(btn.dataset.openModal, btn);
+      });
+
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+
+      // Habilidades: abrir/cerrar nota al margen con tap o teclado (ideal en móvil)
+      document.getElementById("skills-layout").addEventListener("click", (e) => {
+        const item = e.target.closest(".skill-item");
+        if (!item) return;
+        const isOpen = item.classList.toggle("is-note-open");
+        item.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.getElementById("skills-layout").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const item = e.target.closest(".skill-item");
+          if (item) {
+            e.preventDefault();
+            const isOpen = item.classList.toggle("is-note-open");
+            item.setAttribute("aria-expanded", String(isOpen));
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       9. ESTUCHE DE CRAYONES + MODO GARABATO (PINCEL DE CERA REALISTA EN CANVAS)
+       ========================================================================= */
+    function initCrayonStudio() {
+      const dock = document.getElementById("crayon-dock");
+      const fab = document.getElementById("crayon-fab");
+      const panel = document.getElementById("crayon-panel");
+      const pickBtns = document.querySelectorAll("[data-pick-crayon]");
+      const toggleDrawBtn = document.getElementById("toggle-drawing-btn");
+      const exitBannerBtn = document.getElementById("exit-drawing-banner");
+      const undoBtn = document.getElementById("undo-drawing-btn");
+      const clearBtn = document.getElementById("clear-drawing-btn");
+      const canvas = document.getElementById("doodle-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let isDrawingMode = false;
+      let isPointerDown = false;
+      let currentStroke = null;
+      let strokes = [];
+      let lastPoint = null;
+
+      function getActiveCrayonHex() {
+        const styles = getComputedStyle(document.documentElement);
+        return styles.getPropertyValue("--accent").trim() || "#e04f3e";
+      }
+
+      // Dibujar una textura granulada que imita cera de crayón sobre papel
+      function stampCrayonDot(x, y, color, radius = 5.5) {
+        ctx.fillStyle = color;
+        for (let i = 0; i < 18; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.random() * radius;
+          const gx = x + Math.cos(angle) * dist;
+          const gy = y + Math.sin(angle) * dist;
+          const grainSize = 1 + Math.random() * 1.9;
+          ctx.globalAlpha = 0.24 + Math.random() * 0.42;
+          ctx.fillRect(gx, gy, grainSize, grainSize);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function drawSegment(p1, p2, color) {
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const dist = Math.hypot(dx, dy);
+        const steps = Math.max(1, Math.ceil(dist / 2.2));
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          stampCrayonDot(p1.x + dx * t, p1.y + dy * t, color);
+        }
+      }
+
+      function redrawAllStrokes() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        strokes.forEach((stroke) => {
+          for (let i = 1; i < stroke.points.length; i++) {
+            drawSegment(stroke.points[i - 1], stroke.points[i], stroke.color);
+          }
+          if (stroke.points.length === 1) {
+            stampCrayonDot(stroke.points[0].x, stroke.points[0].y, stroke.color);
+          }
+        });
+      }
+
+      function syncCanvasSize() {
+        const width = document.documentElement.clientWidth;
+        const height = document.documentElement.scrollHeight;
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+          redrawAllStrokes();
+        }
+      }
+
+      syncCanvasSize();
+      window.addEventListener("resize", syncCanvasSize);
+
+      // Abrir / cerrar panel del estuche
+      fab.addEventListener("click", () => {
+        const open = dock.classList.toggle("is-open");
+        fab.setAttribute("aria-expanded", String(open));
+        panel.setAttribute("aria-hidden", String(!open));
+      });
+
+      // Cambiar color de crayón acento
+      pickBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const crayon = btn.dataset.pickCrayon;
+          document.documentElement.setAttribute("data-crayon", crayon);
+          pickBtns.forEach((b) => b.classList.toggle("is-selected", b === btn));
+        });
+      });
+
+      function setDrawingMode(active) {
+        isDrawingMode = active;
+        document.body.classList.toggle("drawing-mode", active);
+        toggleDrawBtn.classList.toggle("is-active", active);
+        toggleDrawBtn.setAttribute("aria-pressed", String(active));
+        toggleDrawBtn.textContent = active ? "✓ Dibujando..." : "✏️ Modo Garabato";
+        if (active) syncCanvasSize();
+      }
+
+      toggleDrawBtn.addEventListener("click", () => setDrawingMode(!isDrawingMode));
+      exitBannerBtn.addEventListener("click", () => setDrawingMode(false));
+
+      undoBtn.addEventListener("click", () => {
+        if (strokes.length > 0) {
+          strokes.pop();
+          redrawAllStrokes();
+        }
+      });
+
+      clearBtn.addEventListener("click", () => {
+        strokes = [];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+
+      function getCanvasPoint(e) {
+        return { x: e.pageX, y: e.pageY };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!isDrawingMode) return;
+        isPointerDown = true;
+        canvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasPoint(e);
+        const color = getActiveCrayonHex();
+        currentStroke = { color, points: [pt] };
+        strokes.push(currentStroke);
+        stampCrayonDot(pt.x, pt.y, color);
+        lastPoint = pt;
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawingMode || !isPointerDown || !currentStroke) return;
+        const pt = getCanvasPoint(e);
+        drawSegment(lastPoint, pt, currentStroke.color);
+        currentStroke.points.push(pt);
+        lastPoint = pt;
+      });
+
+      const endStroke = () => {
+        isPointerDown = false;
+        currentStroke = null;
+        lastPoint = null;
+      };
+
+      canvas.addEventListener("pointerup", endStroke);
+      canvas.addEventListener("pointercancel", endStroke);
+    }
+
+    /* =========================================================================
+       10. CONTACTO: VALIDACIÓN, AVIÓN DE PAPEL Y CONFETI AL COPIAR CORREO
+       ========================================================================= */
+    function initContactPostcard() {
+      const form = document.getElementById("contact-form");
+      const nameInput = document.getElementById("contact-name");
+      const emailInput = document.getElementById("contact-email");
+      const msgInput = document.getElementById("contact-message");
+      const statusBox = document.getElementById("form-status");
+      const plane = document.getElementById("paper-plane");
+      const copyBtn = document.getElementById("copy-email-btn");
+
+      function setError(id, text) {
+        document.getElementById(id).textContent = text;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        const nameVal = nameInput.value.trim();
+        const emailVal = emailInput.value.trim();
+        const msgVal = msgInput.value.trim();
+
+        if (nameVal.length < 2) {
+          setError("error-name", "Escribe cómo te llamas para saludarte bien ✏️");
+          valid = false;
+        } else {
+          setError("error-name", "");
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setError("error-email", "Ese correo parece incompleto, revísalo porfa 📬");
+          valid = false;
+        } else {
+          setError("error-email", "");
+        }
+
+        if (msgVal.length < 8) {
+          setError("error-message", "Cuéntame un poquito más sobre tu idea (mín. 8 caracteres).");
+          valid = false;
+        } else {
+          setError("error-message", "");
+        }
+
+        if (!valid) return;
+
+        // Disparar animación del avión de papel SVG
+        plane.classList.remove("is-flying");
+        void plane.offsetWidth;
+        plane.classList.add("is-flying");
+
+        statusBox.textContent = `¡Postal enviada, ${nameVal}! Gracias por escribirme. Pronto aterrizará en mi bandeja (recuerda conectar este formulario a Formspree o tu backend favorito).`;
+        statusBox.classList.add("is-visible");
+        form.reset();
+      });
+
+      // Micro-confeti de garabatos SVG al copiar el correo
+      function burstDoodleConfetti(x, y) {
+        const colors = ["#e04f3e", "#2b6cb0", "#f4b942", "#2c8a66", "#df722c"];
+        for (let i = 0; i < 10; i++) {
+          const el = document.createElement("span");
+          el.className = "doodle-confetti";
+          const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+          const dist = 42 + Math.random() * 44;
+          el.style.left = `${x - 10}px`;
+          el.style.top = `${y - 10}px`;
+          el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+          el.style.setProperty("--ty", `${Math.sin(angle) * dist - 14}px`);
+          el.style.setProperty("--rot", `${(Math.random() - 0.5) * 260}deg`);
+          const c = colors[i % colors.length];
+          el.innerHTML = i % 2 === 0
+            ? `<svg viewBox="0 0 20 20" fill="none"><path d="M10 2 L12 8 L18 10 L12 12 L10 18 L8 12 L2 10 L8 8 Z" fill="${c}"/></svg>`
+            : `<svg viewBox="0 0 20 20" fill="none"><path d="M3 10 Q 10 3 17 10 T 10 17" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 950);
+        }
+      }
+
+      copyBtn.addEventListener("click", () => {
+        const email = PORTFOLIO_DATA.email;
+        const rect = copyBtn.getBoundingClientRect();
+        burstDoodleConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        copyBtn.textContent = "¡Copiado! ✓";
+        setTimeout(() => {
+          copyBtn.textContent = "Copiar";
+        }, 2000);
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(() => {});
+        } else {
+          try {
+            const temp = document.createElement("textarea");
+            temp.value = email;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            temp.remove();
+          } catch (_) {}
+        }
+      });
+    }
+
+    /* =========================================================================
+       INICIALIZACIÓN GENERAL
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPortfolioContent();
+      initThemeManager();
+      prepareDrawablePaths();
+      initScrollReveals();
+      initScrollThreadAndParallax();
+      initNavigation();
+      initProjectsAndSkillsInteractions();
+      initCrayonStudio();
+      initContactPostcard();
+    });
+  </script>
+</body>
+</html>
