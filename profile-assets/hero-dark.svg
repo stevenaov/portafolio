@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Steven Ortiz — Diseñador UI y Desarrollador Junior">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .h { font-family: 'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive; }
+    @keyframes drawOval {
+      0%, 52% { stroke-dashoffset: 0; }
+      66% { stroke-dashoffset: 380; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes drawWave {
+      0%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(5px) rotate(-2.5deg); }
+    }
+    @keyframes blink {
+      0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); }
+      46%, 96% { transform: scaleY(0.1); }
+    }
+    @keyframes spinSoft {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(18deg) scale(1.16); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .oval { stroke-dasharray: 380; stroke-dashoffset: 0; animation: drawOval 7s cubic-bezier(.22,1,.36,1) infinite; }
+    .wave { stroke-dasharray: 260; stroke-dashoffset: 0; }
+    .fa { animation: floatA 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .fb { animation: floatB 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .bk { animation: blink 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .sp { animation: spinSoft 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .flow { animation: dashFlow 1.6s linear infinite; }
+    .pd { animation: pulseDot 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .cb { animation: cursorBlink 1.1s steps(1) infinite; }
+  </style>
+
+  <!-- Hoja base arrugada con doble borde artesanal -->
+  <rect x="6" y="6" width="888" height="308" rx="22" fill="rgba(0,0,0,0.52)" transform="translate(3,4)"/>
+  <rect x="4" y="4" width="888" height="308" rx="22" fill="#161412" stroke="#e8e0d5" stroke-width="2.6"/>
+  <rect x="11" y="11" width="874" height="294" rx="18" fill="none" stroke="rgba(244,239,230,0.14)" stroke-width="1.4" stroke-dasharray="10 7"/>
+  
+    <g fill="none" stroke-linecap="round">
+      <path d="M -20 83 L 324 44 L 666 108 L 920 57" stroke="rgba(0,0,0,0.34)" stroke-width="2.2"/>
+      <path d="M -20 85 L 324 46 L 666 110 L 920 59" stroke="rgba(255,244,228,0.05)" stroke-width="1.4"/>
+      <path d="M 216 -10 L 324 44 L 252 249 L 378 335" stroke="rgba(0,0,0,0.34)" stroke-width="1.8"/>
+      <path d="M -15 268 L 396 217 L 738 281 L 915 236" stroke="rgba(0,0,0,0.34)" stroke-width="1.8"/>
+    </g>
+
+  <!-- Estrellitas de margen -->
+  <g class="sp">
+    <path d="M 38 42 L 41 51 L 50 53 L 42 57 L 39 66 L 36 57 L 27 53 L 35 51 Z" fill="#ffd166" stroke="#e8e0d5" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Columna Izquierda: Identidad -->
+  <g transform="translate(46, 52)">
+    <!-- Saludo manuscrito con flecha -->
+    <text x="14" y="14" class="h" font-size="16" font-weight="700" fill="#ff7b6b">hola, bienvenido a mi estudio</text>
+    <path d="M 248 10 Q 270 10 274 26 M 267 21 L 274 28 L 280 20" fill="none" stroke="#ff7b6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Titular principal -->
+    <text x="12" y="70" class="s" font-size="44" font-weight="800" letter-spacing="-1.2" fill="#f4efe6">Steven Ortiz</text>
+    <text x="14" y="112" class="s" font-size="25" font-weight="700" letter-spacing="-0.4" fill="#f4efe6">El</text>
+    <text x="54" y="112" class="s" font-size="27" font-weight="800" fill="#ff7b6b">diseño</text>
+    <!-- Óvalo animado de crayón alrededor de "diseño" -->
+    <path class="oval" d="M 60 84 C 94 76, 146 80, 150 103 C 153 124, 96 128, 56 121 C 38 117, 44 88, 72 83" fill="none" stroke="#ff7b6b" stroke-width="3.2" stroke-linecap="round"/>
+
+    <text x="162" y="112" class="s" font-size="25" font-weight="700" letter-spacing="-0.4" fill="#f4efe6">cobra vida con</text>
+    <text x="14" y="146" class="s" font-size="25" font-weight="800" fill="#f4efe6">código e inteligencia artificial</text>
+    <path class="wave" d="M 14 156 Q 112 149 208 157 T 374 153" fill="none" stroke="#6ec6ff" stroke-width="3.8" stroke-linecap="round"/>
+    <path class="wave" d="M 28 162 Q 160 158 352 162" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Subtítulo estilo consola creativa -->
+    <rect x="12" y="178" width="388" height="32" rx="10" fill="#211e1b" stroke="#e8e0d5" stroke-width="1.8"/>
+    <circle class="pd" cx="29" cy="194" r="4.5" fill="#5ce1b8"/>
+    <text x="42" y="199" class="m" font-size="12.5" fill="#c8bfb4">@stevenaov · Junior Dev · UI Craft &amp; AI</text>
+    <rect class="cb" x="345" y="186" width="7" height="15" rx="1.5" fill="#ff7b6b"/>
+
+    <!-- 3 Etiquetas artesanales -->
+    <g transform="translate(12, 222)">
+      <rect x="0" y="0" width="112" height="26" rx="13" fill="#2f291f" stroke="#e8e0d5" stroke-width="1.6"/>
+      <text x="56" y="17" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#f4efe6">UI/UX Craft</text>
+
+      <rect x="122" y="0" width="122" height="26" rx="13" fill="#1f2933" stroke="#e8e0d5" stroke-width="1.6"/>
+      <text x="183" y="17" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#f4efe6">Frontend Dev</text>
+
+      <rect x="254" y="0" width="116" height="26" rx="13" fill="#1e2c26" stroke="#e8e0d5" stroke-width="1.6"/>
+      <text x="312" y="17" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#f4efe6">AI Builder</text>
+    </g>
+  </g>
+
+  <!-- Columna Derecha: Escena animada "Boceto con Crayón -> UI de Precisión" -->
+  <g transform="translate(476, 26)">
+    <!-- Mancha cálida de fondo -->
+    <path d="M 30 78 C 46 20, 224 8, 326 48 C 398 76, 392 214, 314 252 C 228 294, 52 276, 22 198 C 2 146, 16 116, 30 78 Z" fill="#2f291f" opacity="0.65"/>
+
+    <!-- Hoja izquierda: Boceto a mano con curva Bézier -->
+    <g transform="translate(20, 48) rotate(-4)">
+      <rect x="4" y="5" width="166" height="178" rx="14" fill="rgba(0,0,0,0.52)"/>
+      <rect x="0" y="0" width="166" height="178" rx="14" fill="#211e1b" stroke="#e8e0d5" stroke-width="2.4"/>
+      <!-- Espiral -->
+      <g stroke="#e8e0d5" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M -5 30 C -13 28, -12 39, 1 38"/>
+        <path d="M -5 60 C -13 58, -12 69, 1 68"/>
+        <path d="M -5 90 C -13 88, -12 99, 1 98"/>
+        <path d="M -5 120 C -13 118, -12 129, 1 128"/>
+        <path d="M -5 150 C -13 148, -12 159, 1 158"/>
+      </g>
+      <text x="18" y="24" class="h" font-size="12" font-weight="700" fill="#9c9388">1. boceto</text>
+      <!-- Curva Bézier de diseñador -->
+      <rect x="16" y="34" width="134" height="74" rx="9" fill="#1f2933" stroke="#e8e0d5" stroke-width="1.8"/>
+      <path d="M 28 92 C 50 44, 98 100, 136 52" fill="none" stroke="#ff7b6b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="28" y1="92" x2="56" y2="48" stroke="#6ec6ff" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <circle cx="56" cy="48" r="3.5" fill="#211e1b" stroke="#6ec6ff" stroke-width="1.8"/>
+      <rect x="24" y="88" width="7" height="7" fill="#ff7b6b" stroke="#e8e0d5" stroke-width="1.3"/>
+      <rect x="132" y="48" width="7" height="7" fill="#ff7b6b" stroke="#e8e0d5" stroke-width="1.3"/>
+      <!-- Renglones garabateados -->
+      <path d="M 18 126 Q 74 122 142 127" stroke="#e8e0d5" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 18 142 Q 66 139 118 143" stroke="#9c9388" stroke-width="2" stroke-linecap="round"/>
+      <rect x="18" y="152" width="66" height="16" rx="8" fill="#ff7b6b" stroke="#e8e0d5" stroke-width="1.6"/>
+    </g>
+
+    <!-- Flecha mágica animada conectando boceto -> UI viva -->
+    <path class="flow" d="M 176 132 Q 204 106 226 128" fill="none" stroke="#ff7b6b" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <path d="M 220 119 L 229 130 L 217 134" fill="none" stroke="#ff7b6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Hoja derecha: Interfaz de precisión viva (Lumina + IA) -->
+    <g transform="translate(216, 72) rotate(3)">
+      <rect x="4" y="5" width="166" height="176" rx="14" fill="rgba(0,0,0,0.52)"/>
+      <rect x="0" y="0" width="166" height="176" rx="14" fill="#111318" stroke="#e8e0d5" stroke-width="2.4"/>
+      <circle cx="18" cy="16" r="4" fill="#ff7b6b"/>
+      <circle cx="31" cy="16" r="4" fill="#ffd166"/>
+      <circle cx="44" cy="16" r="4" fill="#5ce1b8"/>
+      <text x="58" y="19.5" class="m" font-size="9.5" font-weight="700" fill="#9c9388">165Hz UI</text>
+      <line x1="12" y1="28" x2="154" y2="28" stroke="#2e3442" stroke-width="1.4"/>
+
+      <!-- Mini componente interactivo -->
+      <rect x="14" y="38" width="138" height="54" rx="10" fill="#191c24" stroke="#2e3442" stroke-width="1.5"/>
+      <rect x="24" y="49" width="52" height="8" rx="4" fill="#f4efe6" opacity="0.85"/>
+      <rect x="24" y="63" width="84" height="6" rx="3" fill="#9c9388" opacity="0.5"/>
+      <rect x="24" y="75" width="60" height="6" rx="3" fill="#6ec6ff" opacity="0.8"/>
+      <!-- Mini switch -->
+      <rect x="112" y="48" width="30" height="16" rx="8" fill="#5ce1b8"/>
+      <circle cx="134" cy="56" r="5.5" fill="#ffffff"/>
+
+      <!-- Paleta viva + código -->
+      <rect x="14" y="102" width="42" height="24" rx="7" fill="#ff7b6b"/>
+      <rect x="62" y="102" width="42" height="24" rx="7" fill="#ffd166"/>
+      <rect x="110" y="102" width="42" height="24" rx="7" fill="#6ec6ff"/>
+
+      <rect x="14" y="136" width="138" height="26" rx="8" fill="#191c24" stroke="#2e3442" stroke-width="1.4"/>
+      <text x="83" y="153" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="#5ce1b8">&lt;Design + AI /&gt;</text>
+    </g>
+
+    <!-- Robotcito IA flotando arriba sin tapar el texto -->
+    <g transform="translate(298, -2) rotate(7) scale(0.86)">
+      <g class="fa">
+        <rect x="0" y="10" width="82" height="68" rx="10" fill="#1e2c26" stroke="#e8e0d5" stroke-width="2"/>
+        <path d="M 24 2 L 58 4 L 56 15 L 22 13 Z" fill="rgba(255,214,112,0.24)" stroke="rgba(255,214,112,0.4)" stroke-width="1"/>
+        <line x1="41" y1="20" x2="41" y2="28" stroke="#e8e0d5" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="41" cy="18" r="3.5" fill="#ffd166" stroke="#e8e0d5" stroke-width="1.5"/>
+        <rect x="20" y="28" width="42" height="28" rx="9" fill="#211e1b" stroke="#e8e0d5" stroke-width="1.8"/>
+        <g class="bk">
+          <circle cx="33" cy="41" r="2.8" fill="#e8e0d5"/>
+          <circle cx="49" cy="41" r="2.8" fill="#e8e0d5"/>
+        </g>
+        <path d="M 34 49 Q 41 53 48 49" fill="none" stroke="#ff7b6b" stroke-width="2" stroke-linecap="round"/>
+        <text x="41" y="70" text-anchor="middle" class="m" font-size="9.5" font-weight="700" fill="#f4efe6">AI buddy</text>
+      </g>
+    </g>
+
+    <!-- Gran crayón de cera abajo -->
+    <g transform="translate(154, 182) rotate(32)">
+      <g class="fb">
+        <path d="M 8 6 Q 20 2 32 6 L 32 82 L 20 104 L 8 82 Z" fill="#ff7b6b" stroke="#e8e0d5" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="8" y="24" width="24" height="46" fill="#211e1b" stroke="#e8e0d5" stroke-width="1.8"/>
+        <line x1="8" y1="33" x2="32" y2="33" stroke="#e8e0d5" stroke-width="2"/>
+        <line x1="8" y1="61" x2="32" y2="61" stroke="#e8e0d5" stroke-width="2"/>
+        <text x="20" y="51" text-anchor="middle" class="s" font-size="11" font-weight="800" fill="#f4efe6">UI</text>
+      </g>
+    </g>
+  </g>
+</svg>

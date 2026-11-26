@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 48" width="208" height="48" role="img" aria-label="Lumina UI">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <rect x="4" y="5" width="200" height="38" rx="19" fill="#e8e0d5"/>
+  <rect x="2" y="2" width="200" height="38" rx="19" fill="#211e1b" stroke="#e8e0d5" stroke-width="2.2"/>
+  <circle cx="22" cy="21" r="12" fill="#6ec6ff" opacity="0.22"/>
+  <g transform="translate(12, 11)" stroke="#6ec6ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8 H14 M6 12 H11"/>
+  </g>
+  <text x="41" y="20" class="s" font-size="13" font-weight="800" fill="#f4efe6">Lumina UI</text>
+  <text x="41" y="33" class="m" font-size="9.5" fill="#9c9388">24 comps React + TS</text>
+  <text x="188" y="25" text-anchor="middle" class="s" font-size="14" font-weight="800" fill="#6ec6ff">↗</text>
+</svg>

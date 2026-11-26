@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 296" width="442" height="296" role="img" aria-label="Proyecto: Lumina UI — Librería Open Source React + TypeScript">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    @keyframes slideKnob {
+      0%, 35% { transform: translateX(0px); }
+      50%, 85% { transform: translateX(-20px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes barGrow {
+      0%, 100% { transform: scaleX(0.7); }
+      50% { transform: scaleX(1); }
+    }
+    .kn { animation: slideKnob 4s cubic-bezier(.34,1.56,.64,1) infinite; }
+    .bg { animation: barGrow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+  </style>
+
+  <rect x="6" y="14" width="430" height="276" rx="18" fill="rgba(0,0,0,0.52)"/>
+  <rect x="3" y="10" width="430" height="276" rx="18" fill="#211e1b" stroke="#e8e0d5" stroke-width="2.4"/>
+  <path d="M 168 1 L 266 3 L 262 19 L 164 17 Z" fill="rgba(255,214,112,0.24)" stroke="rgba(255,214,112,0.4)" stroke-width="1.2"/>
+
+  <!-- Escena ilustrada de Lumina UI -->
+  <g transform="translate(18, 26)">
+    <rect x="0" y="0" width="400" height="122" rx="12" fill="#111318" stroke="#e8e0d5" stroke-width="2"/>
+
+    <!-- Tarjeta componente 1: Command / Preview -->
+    <rect x="18" y="16" width="182" height="90" rx="10" fill="#191c24" stroke="#2e3442" stroke-width="1.6"/>
+    <text x="32" y="36" class="s" font-size="13" font-weight="800" fill="#f4efe6">Lumina UI</text>
+    <rect x="128" y="23" width="58" height="17" rx="8.5" fill="#6ec6ff" opacity="0.22"/>
+    <text x="157" y="35" text-anchor="middle" class="m" font-size="8.5" font-weight="700" fill="#6ec6ff">24 comps</text>
+    <rect x="32" y="49" width="150" height="7" rx="3.5" fill="rgba(244,239,230,0.14)"/>
+    <rect class="bg" x="32" y="49" width="124" height="7" rx="3.5" fill="#6ec6ff"/>
+    <rect x="32" y="65" width="96" height="6" rx="3" fill="#9c9388" opacity="0.45"/>
+    <rect x="32" y="80" width="66" height="16" rx="6" fill="#f4efe6"/>
+    <text x="65" y="91" text-anchor="middle" class="m" font-size="8.5" font-weight="700" fill="#161412">Copy TSX</text>
+
+    <!-- Tarjeta componente 2: Switch + Tokens -->
+    <rect x="214" y="16" width="168" height="40" rx="10" fill="#191c24" stroke="#2e3442" stroke-width="1.6"/>
+    <text x="228" y="40" class="m" font-size="10.5" font-weight="700" fill="#f4efe6">Strict TS</text>
+    <rect x="324" y="25" width="44" height="22" rx="11" fill="#5ce1b8"/>
+    <circle class="kn" cx="357" cy="36" r="8" fill="#ffffff"/>
+
+    <rect x="214" y="64" width="168" height="42" rx="10" fill="#191c24" stroke="#2e3442" stroke-width="1.6"/>
+    <text x="228" y="81" class="m" font-size="9" fill="#9c9388">DESIGN TOKENS</text>
+    <circle cx="234" cy="95" r="5" fill="#ff7b6b"/>
+    <circle cx="250" cy="95" r="5" fill="#ffd166"/>
+    <circle cx="266" cy="95" r="5" fill="#5ce1b8"/>
+    <circle cx="282" cy="95" r="5" fill="#6ec6ff"/>
+    <text x="370" y="98" text-anchor="end" class="m" font-size="9.5" font-weight="700" fill="#f4efe6">0 deps</text>
+  </g>
+
+  <!-- Texto -->
+  <g transform="translate(20, 168)">
+    <text x="0" y="10" class="m" font-size="10" font-weight="700" fill="#6ec6ff">PROYECTO 02 · OPEN SOURCE</text>
+    <text x="0" y="34" class="s" font-size="20" font-weight="800" fill="#f4efe6">Lumina UI</text>
+    <text x="0" y="55" class="s" font-size="12.5" fill="#c8bfb4">Librería de 24 componentes React inspirada en Linear y Vercel,</text>
+    <text x="0" y="72" class="s" font-size="12.5" fill="#c8bfb4">con galería interactiva, tokens CSS puros y cero dependencias.</text>
+
+    <g transform="translate(0, 86)">
+      <rect x="0" y="0" width="60" height="22" rx="8" fill="#1f2933" stroke="#e8e0d5" stroke-width="1.3"/>
+      <text x="30" y="15" text-anchor="middle" class="m" font-size="9.5" fill="#f4efe6">React</text>
+      <rect x="67" y="0" width="76" height="22" rx="8" fill="#1e2c26" stroke="#e8e0d5" stroke-width="1.3"/>
+      <text x="105" y="15" text-anchor="middle" class="m" font-size="9.5" fill="#f4efe6">TypeScript</text>
+      <rect x="150" y="0" width="52" height="22" rx="8" fill="#2f291f" stroke="#e8e0d5" stroke-width="1.3"/>
+      <text x="176" y="15" text-anchor="middle" class="m" font-size="9.5" fill="#f4efe6">Vite 6</text>
+
+      <rect x="256" y="-2" width="144" height="26" rx="13" fill="#6ec6ff" stroke="#e8e0d5" stroke-width="1.8"/>
+      <text x="328" y="15" text-anchor="middle" class="s" font-size="11.5" font-weight="800" fill="#161412">Ver repositorio ↗</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 258" width="900" height="258" role="img" aria-label="Estadísticas en vivo de GitHub de Steven Ortiz">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    @keyframes cometFlow {
+      0% { stroke-dashoffset: 660; }
+      100% { stroke-dashoffset: -660; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .comet { stroke-dasharray: 56 620; animation: cometFlow 4.2s linear infinite; }
+    .dot { animation: pulseDot 2.4s ease-in-out infinite; }
+  </style>
+  <defs>
+    <clipPath id="langBarClip">
+      <rect x="18" y="35" width="462" height="13" rx="6.5"/>
+    </clipPath>
+    <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e04f3e" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e04f3e" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hoja base -->
+  <rect x="4" y="4" width="892" height="250" rx="20" fill="#faf5e8" stroke="#2a2524" stroke-width="2.2"/>
+  <text x="24" y="29" class="m" font-size="11" font-weight="700" fill="#e04f3e">04 · ACTIVIDAD EN VIVO DE GITHUB</text>
+  <text x="876" y="29" text-anchor="end" class="m" font-size="10" fill="#726961">Auto-actualizado vía GitHub Actions · 26 Nov 2026 · UTC</text>
+
+  <!-- 4 Tarjetas métricas -->
+  
+      <g transform="translate(20, 46)">
+        <rect x="3" y="4" width="164" height="90" rx="14" fill="rgba(35,31,32,0.16)"/>
+        <rect x="0" y="0" width="164" height="90" rx="14" fill="#fef3c7" stroke="#2a2524" stroke-width="2"/>
+        <circle cx="18" cy="19" r="5" fill="#e04f3e"/>
+        <text x="29" y="23" class="m" font-size="10" font-weight="700" fill="#726961">CONTRIBUCIONES</text>
+        <text x="16" y="58" class="s" font-size="26" font-weight="800" fill="#231f20">62</text>
+        <text x="16" y="77" class="m" font-size="9.5" fill="#e04f3e" font-weight="700">últimos 12 meses</text>
+      </g>
+      <g transform="translate(196, 46)">
+        <rect x="3" y="4" width="164" height="90" rx="14" fill="rgba(35,31,32,0.16)"/>
+        <rect x="0" y="0" width="164" height="90" rx="14" fill="#e8f2fc" stroke="#2a2524" stroke-width="2"/>
+        <circle cx="18" cy="19" r="5" fill="#2b6cb0"/>
+        <text x="29" y="23" class="m" font-size="10" font-weight="700" fill="#726961">REPOS PÚBLICOS</text>
+        <text x="16" y="58" class="s" font-size="26" font-weight="800" fill="#231f20">4</text>
+        <text x="16" y="77" class="m" font-size="9.5" fill="#2b6cb0" font-weight="700">código abierto</text>
+      </g>
+      <g transform="translate(20, 148)">
+        <rect x="3" y="4" width="164" height="90" rx="14" fill="rgba(35,31,32,0.16)"/>
+        <rect x="0" y="0" width="164" height="90" rx="14" fill="#e6f4ee" stroke="#2a2524" stroke-width="2"/>
+        <circle cx="18" cy="19" r="5" fill="#2c8a66"/>
+        <text x="29" y="23" class="m" font-size="10" font-weight="700" fill="#726961">COMMITS</text>
+        <text x="16" y="58" class="s" font-size="26" font-weight="800" fill="#231f20">16</text>
+        <text x="16" y="77" class="m" font-size="9.5" fill="#2c8a66" font-weight="700">actividad reciente</text>
+      </g>
+      <g transform="translate(196, 148)">
+        <rect x="3" y="4" width="164" height="90" rx="14" fill="rgba(35,31,32,0.16)"/>
+        <rect x="0" y="0" width="164" height="90" rx="14" fill="#fffdf7" stroke="#2a2524" stroke-width="2"/>
+        <circle cx="18" cy="19" r="5" fill="#df722c"/>
+        <text x="29" y="23" class="m" font-size="10" font-weight="700" fill="#726961">TOP LENGUAJE</text>
+        <text x="16" y="58" class="s" font-size="26" font-weight="800" fill="#231f20">HTML</text>
+        <text x="16" y="77" class="m" font-size="9.5" fill="#df722c" font-weight="700">67.1% del código</text>
+      </g>
+
+  <!-- Columna derecha: Top Lenguajes + Onda de 30 días -->
+  <g transform="translate(382, 46)">
+    <!-- Lenguajes -->
+    <rect x="3" y="4" width="498" height="90" rx="14" fill="rgba(35,31,32,0.16)"/>
+    <rect x="0" y="0" width="498" height="90" rx="14" fill="#fffdf7" stroke="#2a2524" stroke-width="2"/>
+    <text x="18" y="22" class="m" font-size="10" font-weight="700" fill="#2b6cb0">LENGUAJES REALES EN MIS REPOS</text>
+    <text x="480" y="22" text-anchor="end" class="m" font-size="9.5" fill="#726961">@stevenaov</text>
+    <rect x="18" y="35" width="462" height="13" rx="6.5" fill="rgba(35,31,32,0.14)"/>
+    <g clip-path="url(#langBarClip)">
+      <rect x="18.0" y="35" width="309.8" height="13" fill="#e04f3e"/><rect x="327.8" y="35" width="92.1" height="13" fill="#2b6cb0"/><rect x="419.9" y="35" width="60.1" height="13" fill="#2c8a66"/>
+    </g>
+    <rect x="18" y="35" width="462" height="13" rx="6.5" fill="none" stroke="#2a2524" stroke-width="1.4"/>
+    
+        <circle cx="23" cy="66" r="4.5" fill="#e04f3e"/>
+        <text x="33" y="70" class="s" font-size="11.5" font-weight="700" fill="#231f20">HTML</text>
+        <text x="33" y="82" class="m" font-size="9.5" fill="#726961">67.1%</text>
+        <circle cx="139" cy="66" r="4.5" fill="#2b6cb0"/>
+        <text x="149" y="70" class="s" font-size="11.5" font-weight="700" fill="#231f20">TypeScript</text>
+        <text x="149" y="82" class="m" font-size="9.5" fill="#726961">19.9%</text>
+        <circle cx="255" cy="66" r="4.5" fill="#2c8a66"/>
+        <text x="265" y="70" class="s" font-size="11.5" font-weight="700" fill="#231f20">CSS</text>
+        <text x="265" y="82" class="m" font-size="9.5" fill="#726961">13.0%</text>
+
+    <!-- Onda de actividad 30 días -->
+    <g transform="translate(0, 102)">
+      <rect x="3" y="4" width="498" height="90" rx="14" fill="rgba(35,31,32,0.16)"/>
+      <rect x="0" y="0" width="498" height="90" rx="14" fill="#fffdf7" stroke="#2a2524" stroke-width="2"/>
+      <text x="18" y="21" class="m" font-size="10" font-weight="700" fill="#e04f3e">PULSO DE ACTIVIDAD · ÚLTIMOS 30 DÍAS</text>
+      <text x="480" y="21" text-anchor="end" class="m" font-size="9.5" fill="#726961">11 aportes · 3 días activos · pico 4/día</text>
+
+      <!-- Líneas sutiles de cuaderno -->
+      <line x1="20" y1="38" x2="478" y2="38" stroke="rgba(35,31,32,0.14)" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="20" y1="55" x2="478" y2="55" stroke="rgba(35,31,32,0.14)" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="20" y1="72" x2="478" y2="72" stroke="rgba(35,31,32,0.14)" stroke-width="1.2"/>
+
+      <path d="M 20.0 70.0 C 27.9 70.0, 27.9 70.0, 35.8 70.0 C 43.7 70.0, 43.7 70.0, 51.6 70.0 C 59.5 70.0, 59.5 70.0, 67.4 70.0 C 75.3 70.0, 75.3 70.0, 83.2 70.0 C 91.1 70.0, 91.1 70.0, 99.0 70.0 C 106.9 70.0, 106.9 70.0, 114.8 70.0 C 122.7 70.0, 122.7 70.0, 130.6 70.0 C 138.4 70.0, 138.4 70.0, 146.3 70.0 C 154.2 70.0, 154.2 70.0, 162.1 70.0 C 170.0 70.0, 170.0 70.0, 177.9 70.0 C 185.8 70.0, 185.8 38.0, 193.7 38.0 C 201.6 38.0, 201.6 70.0, 209.5 70.0 C 217.4 70.0, 217.4 70.0, 225.3 70.0 C 233.2 70.0, 233.2 70.0, 241.1 70.0 C 249.0 70.0, 249.0 70.0, 256.9 70.0 C 264.8 70.0, 264.8 70.0, 272.7 70.0 C 280.6 70.0, 280.6 70.0, 288.5 70.0 C 296.4 70.0, 296.4 70.0, 304.3 70.0 C 312.2 70.0, 312.2 70.0, 320.1 70.0 C 328.0 70.0, 328.0 70.0, 335.9 70.0 C 343.8 70.0, 343.8 70.0, 351.7 70.0 C 359.6 70.0, 359.6 70.0, 367.4 70.0 C 375.3 70.0, 375.3 38.0, 383.2 38.0 C 391.1 38.0, 391.1 70.0, 399.0 70.0 C 406.9 70.0, 406.9 70.0, 414.8 70.0 C 422.7 70.0, 422.7 70.0, 430.6 70.0 C 438.5 70.0, 438.5 70.0, 446.4 70.0 C 454.3 70.0, 454.3 70.0, 462.2 70.0 C 470.1 70.0, 470.1 46.0, 478.0 46.0 L 478.0 72.0 L 20.0 72.0 Z" fill="url(#waveGrad)"/>
+      <path d="M 20.0 70.0 C 27.9 70.0, 27.9 70.0, 35.8 70.0 C 43.7 70.0, 43.7 70.0, 51.6 70.0 C 59.5 70.0, 59.5 70.0, 67.4 70.0 C 75.3 70.0, 75.3 70.0, 83.2 70.0 C 91.1 70.0, 91.1 70.0, 99.0 70.0 C 106.9 70.0, 106.9 70.0, 114.8 70.0 C 122.7 70.0, 122.7 70.0, 130.6 70.0 C 138.4 70.0, 138.4 70.0, 146.3 70.0 C 154.2 70.0, 154.2 70.0, 162.1 70.0 C 170.0 70.0, 170.0 70.0, 177.9 70.0 C 185.8 70.0, 185.8 38.0, 193.7 38.0 C 201.6 38.0, 201.6 70.0, 209.5 70.0 C 217.4 70.0, 217.4 70.0, 225.3 70.0 C 233.2 70.0, 233.2 70.0, 241.1 70.0 C 249.0 70.0, 249.0 70.0, 256.9 70.0 C 264.8 70.0, 264.8 70.0, 272.7 70.0 C 280.6 70.0, 280.6 70.0, 288.5 70.0 C 296.4 70.0, 296.4 70.0, 304.3 70.0 C 312.2 70.0, 312.2 70.0, 320.1 70.0 C 328.0 70.0, 328.0 70.0, 335.9 70.0 C 343.8 70.0, 343.8 70.0, 351.7 70.0 C 359.6 70.0, 359.6 70.0, 367.4 70.0 C 375.3 70.0, 375.3 38.0, 383.2 38.0 C 391.1 38.0, 391.1 70.0, 399.0 70.0 C 406.9 70.0, 406.9 70.0, 414.8 70.0 C 422.7 70.0, 422.7 70.0, 430.6 70.0 C 438.5 70.0, 438.5 70.0, 446.4 70.0 C 454.3 70.0, 454.3 70.0, 462.2 70.0 C 470.1 70.0, 470.1 46.0, 478.0 46.0" fill="none" stroke="#e04f3e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="comet" d="M 20.0 70.0 C 27.9 70.0, 27.9 70.0, 35.8 70.0 C 43.7 70.0, 43.7 70.0, 51.6 70.0 C 59.5 70.0, 59.5 70.0, 67.4 70.0 C 75.3 70.0, 75.3 70.0, 83.2 70.0 C 91.1 70.0, 91.1 70.0, 99.0 70.0 C 106.9 70.0, 106.9 70.0, 114.8 70.0 C 122.7 70.0, 122.7 70.0, 130.6 70.0 C 138.4 70.0, 138.4 70.0, 146.3 70.0 C 154.2 70.0, 154.2 70.0, 162.1 70.0 C 170.0 70.0, 170.0 70.0, 177.9 70.0 C 185.8 70.0, 185.8 38.0, 193.7 38.0 C 201.6 38.0, 201.6 70.0, 209.5 70.0 C 217.4 70.0, 217.4 70.0, 225.3 70.0 C 233.2 70.0, 233.2 70.0, 241.1 70.0 C 249.0 70.0, 249.0 70.0, 256.9 70.0 C 264.8 70.0, 264.8 70.0, 272.7 70.0 C 280.6 70.0, 280.6 70.0, 288.5 70.0 C 296.4 70.0, 296.4 70.0, 304.3 70.0 C 312.2 70.0, 312.2 70.0, 320.1 70.0 C 328.0 70.0, 328.0 70.0, 335.9 70.0 C 343.8 70.0, 343.8 70.0, 351.7 70.0 C 359.6 70.0, 359.6 70.0, 367.4 70.0 C 375.3 70.0, 375.3 38.0, 383.2 38.0 C 391.1 38.0, 391.1 70.0, 399.0 70.0 C 406.9 70.0, 406.9 70.0, 414.8 70.0 C 422.7 70.0, 422.7 70.0, 430.6 70.0 C 438.5 70.0, 438.5 70.0, 446.4 70.0 C 454.3 70.0, 454.3 70.0, 462.2 70.0 C 470.1 70.0, 470.1 46.0, 478.0 46.0" fill="none" stroke="#f4b942" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="dot" cx="193.7" cy="38.0" r="4.2" fill="#e04f3e" stroke="#fffdf7" stroke-width="1.8"/><circle class="dot" cx="383.2" cy="38.0" r="4.2" fill="#e04f3e" stroke="#fffdf7" stroke-width="1.8"/><circle class="dot" cx="478.0" cy="46.0" r="4.2" fill="#e04f3e" stroke="#fffdf7" stroke-width="1.8"/>
+
+      <!-- Etiquetas de fecha debajo de la base (sin solape) -->
+      <text x="20" y="84" class="m" font-size="8.5" fill="#726961">10-28</text>
+      <text x="249" y="84" text-anchor="middle" class="m" font-size="8.5" fill="#726961">últimos 30 días</text>
+      <text x="478" y="84" text-anchor="end" class="m" font-size="8.5" fill="#726961">11-26</text>
+    </g>
+  </g>
+</svg>

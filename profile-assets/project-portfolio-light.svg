@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 296" width="442" height="296" role="img" aria-label="Proyecto: Portafolio Cuaderno de Crayones">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    .h { font-family: 'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive; }
+    @keyframes rock { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(14deg) translateY(-4px); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .rk { animation: rock 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .pl { animation: pulse 2s ease-in-out infinite; }
+  </style>
+
+  <rect x="6" y="14" width="430" height="276" rx="18" fill="rgba(35,31,32,0.16)"/>
+  <rect x="3" y="10" width="430" height="276" rx="18" fill="#fffdf7" stroke="#2a2524" stroke-width="2.4"/>
+  <path d="M 168 1 L 266 3 L 262 19 L 164 17 Z" fill="rgba(244,215,130,0.58)" stroke="rgba(205,173,86,0.42)" stroke-width="1.2"/>
+
+  <!-- Escena ilustrada del portafolio -->
+  <g transform="translate(18, 26)">
+    <rect x="0" y="0" width="400" height="122" rx="12" fill="#fef3c7" stroke="#2a2524" stroke-width="2"/>
+    <!-- Mini cuaderno -->
+    <g transform="rotate(-2 107 62)">
+      <rect x="24" y="18" width="166" height="88" rx="10" fill="#fffdf7" stroke="#2a2524" stroke-width="2"/>
+      <circle cx="40" cy="30" r="3.5" fill="#e04f3e"/>
+      <circle cx="52" cy="30" r="3.5" fill="#f4b942"/>
+      <circle cx="64" cy="30" r="3.5" fill="#2c8a66"/>
+      <text x="40" y="60" class="h" font-size="16" font-weight="700" fill="#231f20">Steven.dibuja</text>
+      <path d="M 38 68 Q 92 62 152 68" fill="none" stroke="#e04f3e" stroke-width="3" stroke-linecap="round"/>
+      <rect x="40" y="78" width="66" height="16" rx="8" fill="#e04f3e"/>
+      <rect x="114" y="78" width="52" height="16" rx="8" fill="#fff9ec" stroke="#2a2524" stroke-width="1.5"/>
+    </g>
+
+    <!-- Paleta de 4 crayones -->
+    <g transform="translate(208, 30)">
+      <rect x="0" y="16" width="18" height="60" rx="4" fill="#e04f3e" stroke="#2a2524" stroke-width="1.6"/>
+      <rect x="26" y="10" width="18" height="66" rx="4" fill="#2b6cb0" stroke="#2a2524" stroke-width="1.6"/>
+      <rect x="52" y="18" width="18" height="58" rx="4" fill="#2c8a66" stroke="#2a2524" stroke-width="1.6"/>
+      <rect x="78" y="12" width="18" height="64" rx="4" fill="#f4b942" stroke="#2a2524" stroke-width="1.6"/>
+    </g>
+
+    <!-- Crayón inclinado animado (debajo del badge LIVE) -->
+    <g transform="translate(338, 40) scale(0.84)">
+      <g class="rk">
+        <path d="M 6 6 L 24 6 L 24 62 L 15 78 L 6 62 Z" fill="#e04f3e" stroke="#2a2524" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="6" y="20" width="18" height="30" fill="#fffdf7" stroke="#2a2524" stroke-width="1.6"/>
+      </g>
+    </g>
+
+    <!-- Badge EN VIVO -->
+    <rect x="292" y="10" width="96" height="22" rx="11" fill="#fffdf7" stroke="#2a2524" stroke-width="1.6"/>
+    <circle class="pl" cx="305" cy="21" r="4" fill="#2c8a66"/>
+    <text x="316" y="25" class="m" font-size="9.5" font-weight="700" fill="#231f20">LIVE · 165Hz</text>
+  </g>
+
+  <!-- Texto -->
+  <g transform="translate(20, 168)">
+    <text x="0" y="10" class="m" font-size="10" font-weight="700" fill="#e04f3e">PROYECTO 01 · GITHUB PAGES</text>
+    <text x="0" y="34" class="s" font-size="20" font-weight="800" fill="#231f20">Cuaderno de Crayones</text>
+    <text x="0" y="55" class="s" font-size="12.5" fill="#534c46">Portafolio en un solo archivo con papel arrugado procedural,</text>
+    <text x="0" y="72" class="s" font-size="12.5" fill="#534c46">Modo Garabato, tema claro/oscuro y scroll a 165Hz.</text>
+
+    <!-- Tags + CTA -->
+    <g transform="translate(0, 86)">
+      <rect x="0" y="0" width="60" height="22" rx="8" fill="#fef3c7" stroke="#2a2524" stroke-width="1.3"/>
+      <text x="30" y="15" text-anchor="middle" class="m" font-size="9.5" fill="#231f20">HTML5</text>
+      <rect x="67" y="0" width="64" height="22" rx="8" fill="#e8f2fc" stroke="#2a2524" stroke-width="1.3"/>
+      <text x="99" y="15" text-anchor="middle" class="m" font-size="9.5" fill="#231f20">Canvas</text>
+      <rect x="138" y="0" width="48" height="22" rx="8" fill="#e6f4ee" stroke="#2a2524" stroke-width="1.3"/>
+      <text x="162" y="15" text-anchor="middle" class="m" font-size="9.5" fill="#231f20">SVG</text>
+
+      <rect x="256" y="-2" width="144" height="26" rx="13" fill="#e04f3e" stroke="#2a2524" stroke-width="1.8"/>
+      <text x="328" y="15" text-anchor="middle" class="s" font-size="11.5" font-weight="800" fill="#fffdf7">Abrir portafolio ↗</text>
+    </g>
+  </g>
+</svg>

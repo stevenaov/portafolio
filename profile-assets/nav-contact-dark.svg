@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 48" width="196" height="48" role="img" aria-label="Hablemos">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <rect x="4" y="5" width="188" height="38" rx="19" fill="#e8e0d5"/>
+  <rect x="2" y="2" width="188" height="38" rx="19" fill="#211e1b" stroke="#e8e0d5" stroke-width="2.2"/>
+  <circle cx="22" cy="21" r="12" fill="#ffa35c" opacity="0.22"/>
+  <g transform="translate(12, 11)" stroke="#ffa35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 5 L18 5 L18 15 L10 15 L6 18 L7 15 L2 15 Z"/>
+  </g>
+  <text x="41" y="20" class="s" font-size="13" font-weight="800" fill="#f4efe6">Hablemos</text>
+  <text x="41" y="33" class="m" font-size="9.5" fill="#9c9388">Postal &amp; proyectos</text>
+  <text x="176" y="25" text-anchor="middle" class="s" font-size="14" font-weight="800" fill="#ffa35c">↗</text>
+</svg>

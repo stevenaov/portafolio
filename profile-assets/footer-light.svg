@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 116" width="900" height="116" role="img" aria-label="Firma manuscrita de Steven Ortiz">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+    @keyframes signDraw {
+      0%, 52% { stroke-dashoffset: 0; }
+      66% { stroke-dashoffset: 620; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes flyPlane {
+      0% { transform: translate(20px, -4px) rotate(-5deg); opacity: 1; }
+      45% { transform: translate(118px, -18px) rotate(-1deg); opacity: 1; }
+      88% { transform: translate(206px, -6px) rotate(6deg); opacity: 0.9; }
+      94% { transform: translate(222px, -3px) rotate(8deg); opacity: 0; }
+      96% { transform: translate(0px, 0px) rotate(-6deg); opacity: 0; }
+      100% { transform: translate(20px, -4px) rotate(-5deg); opacity: 1; }
+    }
+    .sig { stroke-dasharray: 620; stroke-dashoffset: 0; animation: signDraw 7s cubic-bezier(.22,1,.36,1) infinite; }
+    .plane { animation: flyPlane 5.5s ease-in-out infinite; }
+  </style>
+
+  <rect x="4" y="4" width="892" height="108" rx="18" fill="#faf5e8" stroke="#2a2524" stroke-width="2.2"/>
+  <line x1="24" y1="22" x2="876" y2="22" stroke="rgba(35,31,32,0.14)" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Firma vectorial auto-dibujable "Steven" (guía sutil + trazo vivo) -->
+  <g transform="translate(34, 28)">
+    <path d="M 36 22 C 20 12, 12 30, 26 36 C 42 42, 34 58, 16 54 M 52 14 L 46 50 M 40 28 L 60 26 M 64 40 C 76 38, 78 28, 68 30 C 60 32, 62 49, 76 46 M 84 30 L 92 48 L 104 29 M 110 40 C 122 38, 124 28, 114 30 C 106 32, 108 49, 122 46 M 132 48 L 136 30 C 142 26, 150 32, 150 48 M 24 62 Q 108 54 186 60" fill="none" stroke="#e04f3e" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="sig" d="M 36 22 C 20 12, 12 30, 26 36 C 42 42, 34 58, 16 54 M 52 14 L 46 50 M 40 28 L 60 26 M 64 40 C 76 38, 78 28, 68 30 C 60 32, 62 49, 76 46 M 84 30 L 92 48 L 104 29 M 110 40 C 122 38, 124 28, 114 30 C 106 32, 108 49, 122 46 M 132 48 L 136 30 C 142 26, 150 32, 150 48 M 24 62 Q 108 54 186 60" fill="none" stroke="#e04f3e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Trayectoria y avioncito de papel volando -->
+  <path d="M 248 64 Q 350 38 456 58" fill="none" stroke="rgba(35,31,32,0.14)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <g transform="translate(232, 54)">
+    <g class="plane">
+      <path d="M 0 12 L 28 2 L 18 22 L 12 15 Z" fill="#fef3c7" stroke="#2a2524" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M 28 2 L 12 15" stroke="#e04f3e" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Texto final -->
+  <g transform="translate(500, 52)">
+    <text x="366" y="4" text-anchor="end" class="s" font-size="14" font-weight="700" fill="#231f20">¿Construimos algo memorable juntos?</text>
+    <text x="366" y="25" text-anchor="end" class="m" font-size="11" fill="#726961">stevenaov.github.io/portafolio · Hecho con SVG, código e IA</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 194 48" width="194" height="48" role="img" aria-label="Repositorios">
+  <style>
+    .s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .m { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <rect x="4" y="5" width="186" height="38" rx="19" fill="#2a2524"/>
+  <rect x="2" y="2" width="186" height="38" rx="19" fill="#fffdf7" stroke="#2a2524" stroke-width="2.2"/>
+  <circle cx="22" cy="21" r="12" fill="#2c8a66" opacity="0.22"/>
+  <g transform="translate(12, 11)" stroke="#2c8a66" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 5 L2 10 L6 15 M14 5 L18 10 L14 15 M11 3 L9 17"/>
+  </g>
+  <text x="41" y="20" class="s" font-size="13" font-weight="800" fill="#231f20">Repositorios</text>
+  <text x="41" y="33" class="m" font-size="9.5" fill="#726961">Código abierto</text>
+  <text x="174" y="25" text-anchor="middle" class="s" font-size="14" font-weight="800" fill="#2c8a66">↗</text>
+</svg>
