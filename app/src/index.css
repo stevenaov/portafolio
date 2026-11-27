@@ -1,83 +1,93 @@
 @import "tailwindcss";
 
-/* Tailwind v4 dark: sigue <html data-theme="dark"> para sincronizar con Liquid Glass */
+/* Tailwind v4 dark: sigue <html data-theme="dark"> sincronizado con Liquid Glass */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ============================================================================
-   SISTEMA DE DISEÑO — BLANCO APENAS AZULADO (#f6f9fd) + OSCURO PIZARRA (#0b111c)
-   Tarjetas limpias y sólidas; Liquid Glass reservado solo a botones y controles.
+   SISTEMA EDITORIAL MODERNO
+   Fondo: blanco apenas azulado (#f6f9fd) / oscuro pizarra (#090e17)
+   Tarjetas limpias y contrastadas; Liquid Glass solo en botones y controles.
    ============================================================================ */
 :root,
-[data-theme="light"] {
+html[data-theme="light"] {
   --bg: #f6f9fd;
-  --bg-glow-1: rgba(59, 130, 246, 0.085);
-  --bg-glow-2: rgba(14, 165, 233, 0.07);
-  --bg-glow-3: rgba(232, 83, 63, 0.055);
   --surface: #ffffff;
-  --surface-soft: #eef4fb;
-  --surface-tint: #e8f0fa;
-  --header-bg: rgba(246, 249, 253, 0.86);
+  --surface-soft: #edf3fa;
+  --surface-muted: #e5eef8;
+  --nav-pill-bg: rgba(255, 255, 255, 0.88);
 
-  --ink: #0f172a;
+  --ink: #0c1220;
   --ink-secondary: #475569;
   --ink-muted: #64748b;
 
-  --border: rgba(15, 35, 70, 0.09);
-  --border-strong: rgba(15, 35, 70, 0.16);
-  --shadow-card: 0 1px 2px rgba(15, 35, 70, 0.04), 0 10px 28px -12px rgba(15, 35, 70, 0.09);
-  --shadow-card-hover: 0 4px 10px rgba(15, 35, 70, 0.06), 0 18px 36px -14px rgba(37, 99, 235, 0.14);
+  --border: rgba(12, 24, 52, 0.085);
+  --border-strong: rgba(12, 24, 52, 0.16);
+  --shadow-card: 0 1px 2px rgba(12, 24, 52, 0.04), 0 14px 34px -14px rgba(12, 24, 52, 0.09);
+  --shadow-card-hover: 0 8px 18px rgba(12, 24, 52, 0.07), 0 24px 44px -16px rgba(37, 99, 235, 0.16);
 
   --accent: #2563eb;
+  --accent-sky: #0ea5e9;
   --accent-soft: rgba(37, 99, 235, 0.1);
   --coral: #e8533f;
-  --coral-soft: rgba(232, 83, 63, 0.11);
+  --coral-soft: rgba(232, 83, 63, 0.12);
   --emerald: #0d9468;
-  --emerald-soft: rgba(13, 148, 104, 0.11);
+  --emerald-soft: rgba(13, 148, 104, 0.12);
+  --lime: #d9f99d;
+  --lime-ink: #1a2e05;
   --amber: #d97706;
-  --amber-soft: rgba(217, 119, 6, 0.12);
+  --obsidian: #0f172a;
+
+  --hero-aura-1: rgba(37, 99, 235, 0.13);
+  --hero-aura-2: rgba(14, 165, 233, 0.12);
+  --hero-aura-3: rgba(217, 249, 157, 0.2);
 
   --svg-stroke: #1e293b;
-  --svg-soft-bg: #eef4fb;
+  --svg-soft-bg: #edf3fa;
   --svg-card-bg: #ffffff;
 }
 
 html[data-theme="dark"] {
-  --bg: #0b111c;
-  --bg-glow-1: rgba(59, 130, 246, 0.14);
-  --bg-glow-2: rgba(14, 165, 233, 0.1);
-  --bg-glow-3: rgba(255, 118, 100, 0.08);
-  --surface: #121a28;
-  --surface-soft: #172234;
-  --surface-tint: #1c2940;
-  --header-bg: rgba(11, 17, 28, 0.88);
+  --bg: #090e17;
+  --surface: #111827;
+  --surface-soft: #172133;
+  --surface-muted: #1e2a40;
+  --nav-pill-bg: rgba(17, 24, 39, 0.88);
 
-  --ink: #f1f5fb;
-  --ink-secondary: #a8b7cc;
-  --ink-muted: #7f91aa;
+  --ink: #f4f7fc;
+  --ink-secondary: #a4b4cb;
+  --ink-muted: #788aa4;
 
   --border: rgba(226, 238, 255, 0.1);
   --border-strong: rgba(226, 238, 255, 0.18);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
-  --shadow-card-hover: 0 6px 14px rgba(0, 0, 0, 0.38), 0 22px 42px -12px rgba(37, 99, 235, 0.22);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 36px -14px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 10px 22px rgba(0, 0, 0, 0.4), 0 26px 48px -16px rgba(59, 130, 246, 0.24);
 
   --accent: #3b82f6;
+  --accent-sky: #38bdf8;
   --accent-soft: rgba(59, 130, 246, 0.2);
   --coral: #ff7664;
   --coral-soft: rgba(255, 118, 100, 0.16);
   --emerald: #34d399;
-  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --emerald-soft: rgba(52, 211, 153, 0.16);
+  --lime: #bef264;
+  --lime-ink: #0f172a;
   --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.15);
+  --obsidian: #182235;
+
+  --hero-aura-1: rgba(59, 130, 246, 0.22);
+  --hero-aura-2: rgba(14, 165, 233, 0.16);
+  --hero-aura-3: rgba(190, 242, 100, 0.08);
 
   --svg-stroke: #dbe7f7;
-  --svg-soft-bg: #172234;
-  --svg-card-bg: #0f1724;
+  --svg-soft-bg: #172133;
+  --svg-card-bg: #0f1726;
 }
 
 html {
@@ -102,22 +112,30 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
-/* Fondo atmosférico sutil: blanco casi puro con matiz azul helado ultra suave */
-.page-backdrop {
-  position: fixed;
-  inset: 0;
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Luz atmosférica limpia detrás del Hero para que el Liquid Glass refracte color real */
+.hero-aura {
+  position: absolute;
+  inset: -40px -20px auto -20px;
+  height: 540px;
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(640px 420px at 14% 12%, var(--bg-glow-1), transparent 72%),
-    radial-gradient(560px 400px at 86% 18%, var(--bg-glow-2), transparent 72%),
-    radial-gradient(500px 380px at 78% 82%, var(--bg-glow-3), transparent 74%);
+    radial-gradient(520px 300px at 50% 42%, var(--hero-aura-1), transparent 70%),
+    radial-gradient(420px 260px at 22% 58%, var(--hero-aura-2), transparent 72%),
+    radial-gradient(380px 240px at 78% 58%, var(--hero-aura-3), transparent 72%);
 }
 
-/* Tarjetas limpias (SIN Liquid Glass, por petición expresa) */
+/* Tarjetas editoriales limpias (SIN Liquid Glass) */
 .clean-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -134,7 +152,7 @@ h3,
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Barra de progreso superior GPU-only */
+/* Barra superior de scroll GPU-only */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
@@ -143,11 +161,11 @@ h3,
   height: 2.5px;
   z-index: 60;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--accent), #0ea5e9, var(--coral));
+  background: linear-gradient(90deg, var(--accent), var(--accent-sky), var(--emerald));
   pointer-events: none;
 }
 
-/* Animaciones de entrada GPU-only (165Hz friendly) */
+/* Reveal GPU-only (165Hz) */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
@@ -162,17 +180,67 @@ h3,
   transform: translate3d(0, 0, 0);
 }
 
-/* Micro-animaciones SVG GPU-only */
-@keyframes softFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
+/* Escenario 3D curvo en el Hero */
+.arc-stage {
+  perspective: 1150px;
+}
+
+.arc-card {
+  transform: var(--arc-rest);
+  transform-style: preserve-3d;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+  will-change: transform;
+}
+
+.arc-card:hover {
+  transform: translate3d(0, -10px, 24px) rotateY(0deg) scale(1.04);
+  z-index: 20;
+}
+
+@media (max-width: 1023px) {
+  .arc-card {
+    transform: none;
   }
 }
 
+/* Sello circular editorial girando suavemente */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-stamp {
+  animation: slowSpin 22s linear infinite;
+}
+
+/* Cinta horizontal de disciplinas (GPU translate3d) */
+@keyframes marqueeSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Micro-animaciones SVG */
 @keyframes blinkEyes {
   0%,
   44%,
@@ -204,14 +272,6 @@ h3,
   }
 }
 
-.anim-float {
-  animation: softFloat 4.4s ease-in-out infinite;
-}
-
-.anim-float-slow {
-  animation: softFloat 5.4s ease-in-out 0.6s infinite;
-}
-
 .anim-blink {
   animation: blinkEyes 4.6s ease-in-out infinite;
   transform-box: fill-box;
@@ -228,12 +288,10 @@ h3,
   animation: dashTravel 1.8s linear infinite;
 }
 
-/* Ajuste de secciones para que entren cómodamente en pantalla de laptop (1366x690) */
 .portfolio-section {
-  scroll-margin-top: 68px;
+  scroll-margin-top: 72px;
 }
 
-/* Respeto estricto de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -243,11 +301,14 @@ h3,
     transform: none;
     transition: none;
   }
-  .anim-float,
-  .anim-float-slow,
+  .spin-stamp,
+  .marquee-track,
   .anim-blink,
   .anim-wave,
   .anim-dash {
     animation: none;
+  }
+  .arc-card:hover {
+    transform: var(--arc-rest);
   }
 }
