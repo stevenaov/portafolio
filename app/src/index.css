@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* Tailwind v4 dark: sigue <html data-theme="dark"> para sincronizar con Liquid Glass */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ============================================================================
+   SISTEMA DE DISEÑO — BLANCO APENAS AZULADO (#f6f9fd) + OSCURO PIZARRA (#0b111c)
+   Tarjetas limpias y sólidas; Liquid Glass reservado solo a botones y controles.
+   ============================================================================ */
+:root,
+[data-theme="light"] {
+  --bg: #f6f9fd;
+  --bg-glow-1: rgba(59, 130, 246, 0.085);
+  --bg-glow-2: rgba(14, 165, 233, 0.07);
+  --bg-glow-3: rgba(232, 83, 63, 0.055);
+  --surface: #ffffff;
+  --surface-soft: #eef4fb;
+  --surface-tint: #e8f0fa;
+  --header-bg: rgba(246, 249, 253, 0.86);
+
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  --border: rgba(15, 35, 70, 0.09);
+  --border-strong: rgba(15, 35, 70, 0.16);
+  --shadow-card: 0 1px 2px rgba(15, 35, 70, 0.04), 0 10px 28px -12px rgba(15, 35, 70, 0.09);
+  --shadow-card-hover: 0 4px 10px rgba(15, 35, 70, 0.06), 0 18px 36px -14px rgba(37, 99, 235, 0.14);
+
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --coral: #e8533f;
+  --coral-soft: rgba(232, 83, 63, 0.11);
+  --emerald: #0d9468;
+  --emerald-soft: rgba(13, 148, 104, 0.11);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+
+  --svg-stroke: #1e293b;
+  --svg-soft-bg: #eef4fb;
+  --svg-card-bg: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b111c;
+  --bg-glow-1: rgba(59, 130, 246, 0.14);
+  --bg-glow-2: rgba(14, 165, 233, 0.1);
+  --bg-glow-3: rgba(255, 118, 100, 0.08);
+  --surface: #121a28;
+  --surface-soft: #172234;
+  --surface-tint: #1c2940;
+  --header-bg: rgba(11, 17, 28, 0.88);
+
+  --ink: #f1f5fb;
+  --ink-secondary: #a8b7cc;
+  --ink-muted: #7f91aa;
+
+  --border: rgba(226, 238, 255, 0.1);
+  --border-strong: rgba(226, 238, 255, 0.18);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 6px 14px rgba(0, 0, 0, 0.38), 0 22px 42px -12px rgba(37, 99, 235, 0.22);
+
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.2);
+  --coral: #ff7664;
+  --coral-soft: rgba(255, 118, 100, 0.16);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+
+  --svg-stroke: #dbe7f7;
+  --svg-soft-bg: #172234;
+  --svg-card-bg: #0f1724;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Fondo atmosférico sutil: blanco casi puro con matiz azul helado ultra suave */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(640px 420px at 14% 12%, var(--bg-glow-1), transparent 72%),
+    radial-gradient(560px 400px at 86% 18%, var(--bg-glow-2), transparent 72%),
+    radial-gradient(500px 380px at 78% 82%, var(--bg-glow-3), transparent 74%);
+}
+
+/* Tarjetas limpias (SIN Liquid Glass, por petición expresa) */
+.clean-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.clean-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Barra de progreso superior GPU-only */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), #0ea5e9, var(--coral));
+  pointer-events: none;
+}
+
+/* Animaciones de entrada GPU-only (165Hz friendly) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Micro-animaciones SVG GPU-only */
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes blinkEyes {
+  0%,
+  44%,
+  48%,
+  94%,
+  98%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes gentleWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes dashTravel {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.anim-float {
+  animation: softFloat 4.4s ease-in-out infinite;
+}
+
+.anim-float-slow {
+  animation: softFloat 5.4s ease-in-out 0.6s infinite;
+}
+
+.anim-blink {
+  animation: blinkEyes 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-wave {
+  animation: gentleWave 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+
+.anim-dash {
+  animation: dashTravel 1.8s linear infinite;
+}
+
+/* Ajuste de secciones para que entren cómodamente en pantalla de laptop (1366x690) */
+.portfolio-section {
+  scroll-margin-top: 68px;
+}
+
+/* Respeto estricto de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .anim-float,
+  .anim-float-slow,
+  .anim-blink,
+  .anim-wave,
+  .anim-dash {
+    animation: none;
+  }
+}
